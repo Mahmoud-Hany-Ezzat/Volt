@@ -22,6 +22,11 @@ The owner is learning Git through this project.
 
 The owner is on Windows: give shell commands in PowerShell, one command per code block.
 
+## Writing
+
+- **Run the `unslop` skill on every piece of user-facing text before committing it:** UI strings in both languages (`src/i18n/strings.ts`), page meta text, README, `PRODUCT.md`, commit message bodies, and PR titles and descriptions drafted for the owner. Write the text first, then run unslop as the final review pass.
+- Plain words, no hype, no invented claims. Mark a missing fact as a gap instead of filling it in.
+
 ## Code conventions
 
 - React 19 + strict TypeScript + Vite + React Router. CSS Modules with tokens from `src/styles/tokens.css`. Icons from `lucide-react`, never emoji as icons.

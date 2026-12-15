@@ -17,15 +17,15 @@ Shoppers in Egypt buying consumer electronics: phones, laptops, TVs, audio, gami
 - **Everyday shoppers** who don't read spec sheets and need help picking the right device for their needs and budget.
 - **Tech enthusiasts** who compare specs in detail and build setups (accessories, compatibility).
 
-The store serves both: simple by default, full detail one step away, with the AI advisor bridging the gap.
+The store serves both: simple by default, full detail one step away, and the AI advisor turns specs into plain answers for shoppers who need them.
 
 ## Product Purpose
 
-An electronics store whose job is to help people buy the right thing, not the most expensive thing. Success means shoppers leave confident in their choice and return less: fewer wrong purchases, fewer "will this work with my…" doubts.
+An electronics store whose job is to help people buy the right thing, not the most expensive thing. Success means shoppers leave confident in their choice and make fewer returns: fewer wrong purchases, fewer "will this work with my…" doubts.
 
 ## Positioning
 
-Expert advice at store scale. An AI advisor grounded in Volt's own catalogue, specs, reviews and policies answers questions, compares honestly, checks compatibility and recommends within budget. It never invents specs or prices; every answer traces back to catalogue data.
+An AI advisor grounded in Volt's own catalogue, specs, reviews and policies answers questions, compares products side by side, checks compatibility and recommends within budget. It never invents specs or prices; every answer traces back to catalogue data.
 
 ## Operating Context
 
@@ -41,12 +41,12 @@ Constraints:
 - No API keys in the browser; all AI calls go through the backend.
 - Frontend phase uses dummy data structured for AI (specs, compatibility fields, reviews, stock).
 
-Undecided: payment methods, delivery coverage and fees, default language, warranty and return terms.
+Undecided: payment methods, delivery coverage and fees, warranty and return terms, and the default language (the code currently opens in Arabic unless the browser is set to English).
 
 ## Brand Commitments
 
 - Name: Volt.
-- Logo: yellow lightning-bolt wordmark, `src/assets/Images/logo.png` (approx. #FFBC28 with a darker amber shade on the bolt). This is the only asset kept from the previous version.
+- Logo: yellow lightning-bolt wordmark, `src/assets/logo.png` (approx. #FFBC28 with a darker amber shade on the bolt). This is the only asset kept from the previous version.
 - Voice: an honest expert friend. Plain words, no hype.
 
 ## Evidence on Hand
@@ -58,7 +58,7 @@ No real customers, reviews, sales figures, partnerships or press yet. Product da
 1. Right over expensive: recommendations follow the shopper's needs and budget, never margin.
 2. Show the evidence: every AI claim links to the spec, review or policy it came from.
 3. Simple first, deep on demand: plain-language summaries up front, full specs one step away.
-4. Equal in both languages: Arabic is designed for, not translated into.
+4. Equal in both languages: Arabic gets its own copy, layout and typography, written in Egyptian Arabic from the start.
 5. Confidence before checkout: compatibility, total cost and delivery are clear before payment.
 
 ## Accessibility & Inclusion
