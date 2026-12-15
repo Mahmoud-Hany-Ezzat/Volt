@@ -1,92 +1,96 @@
-# Volt - React E-Commerce App for Electronics
+<p align="center">
+  <img src="src/assets/logo.png" alt="Volt" width="220" />
+</p>
 
-**Volt** is a modern, responsive e-commerce web application for selling electronics, built with React and Bootstrap. The project showcases dynamic routing, real-time cart/wishlist management, API integration, and clean UI/UX. It’s optimized for both desktop and mobile experiences.
+# Volt
 
-## 🚀 Features
+Volt is an electronics store for Egypt that helps people buy the right device, not the most expensive one. Shoppers describe what they need in their own words, in Arabic or English, and Volt answers with a short list of products, the reason each one fits, and the spec, review or policy behind that reason.
 
-- 💡 **Modern UI**: Built with Bootstrap 5 and styled with Poppins font.
-- 🛒 **Cart Functionality**: Add, remove, and update item quantities.
-- ❤️ **Wishlist System**: Add or remove items with visual badge counts.
-- 📦 **Product Filtering**: Pulls only electronics products from Fake Store API.
-- 🔍 **Search & Animation**: Integrated search bar with Lottie animation for no results.
-- ✅ **Responsive Design**: Clean layout across all screen sizes.
-- 🔧 **Custom Hooks & Context API**: Centralized cart and wishlist logic.
-- 💳 **Checkout Summary**: View total and proceed to checkout (static UI).
-- 🔄 **Error-Free Mobile Navbar**: Pure React-based toggle without Bootstrap JS bugs.
+> **Status:** in development. The storefront is being rebuilt on the `frontend` branch with demo product data. Products, prices and ratings shown in the app are sample data.
 
-## 🖼️ UI Preview
+## Planned features
 
-- Responsive navbar with logo and counters
-- Product cards with image, title, price, and action buttons
-- Custom-styled Cart and Wishlist pages
-- Lottie animation on empty search
-- Sticky footer and properly aligned elements
+Built so far: the bilingual storefront shell and the ask box. The rest is in progress.
 
-## 🛠️ Tech Stack
+- **Ask in plain words.** "A laptop for university and light editing, under 35,000 EGP" becomes real filters: category, budget, use.
+- **Answers with evidence.** Every recommendation links to the spec, review or store policy it came from.
+- **Side-by-side comparison.** Specs next to each other with a short verdict: which one to pick, and for whom.
+- **Complete the setup.** Accessories shown only when they're confirmed to work with the product.
+- **Arabic and English.** Full right-to-left layout for Arabic, prices in EGP.
 
-- React (via Vite)
-- React Router
-- Bootstrap 5 (CSS only)
-- Context API for state management
-- Fake Store API for data
-- Lottie for loading animations
+### AI roadmap
 
-## 🧱 Folder Structure
+| Phase | Feature | Technique |
+| --- | --- | --- |
+| Frontend | Search box, advisor panel, compare view, review summaries | UI with mocked answers |
+| Backend | Natural-language search | Hybrid keyword + vector search, LLM query parsing |
+| Backend | Shopping advisor | Retrieval-augmented generation over the catalogue, tool calling (search, compare, stock, cart) |
+| Backend | Similar and compatible products | Vector similarity + compatibility rules |
+| Backend | Review summaries, comparison verdicts | LLM summarisation grounded in catalogue data |
+| Later | Compatibility checker, personalised ranking, visual search, catalogue tools for staff | To be decided |
 
-```bash
-src/
-├── components/
-│   ├── Navbar.jsx
-│   ├── ProductCard.jsx
-│   ├── Cart.jsx
-│   └── Footer.jsx
-├── pages/
-│   ├── Home.jsx
-│   ├── Products.jsx
-│   ├── CartPage.jsx
-│   ├── WishlistPage.jsx
-│   └── NotFound.jsx
-├── context/
-│   └── CartContext.jsx
-├── App.jsx
-├── index.js
-└── assets/
-    ├── Styles
-    └── Animations
+## Tech stack
+
+- **Frontend:** React 19, TypeScript (strict), Vite, React Router
+- **Styling:** CSS Modules with design tokens, logical properties for RTL
+- **Fonts:** Lalezar (signage) and Readex Pro (text), self-hosted
+- **Icons:** Lucide
+- **Hosting:** Vercel, with a preview deployment for every branch
+- **Backend:** not built yet. Planned: Postgres with pgvector and a Node API
+
+## Getting started
+
+Requires Node.js 20.19 or later.
+
+```powershell
+npm install
+```
+```powershell
+npm run dev
 ```
 
-## 🔗 Live Demo
+Open http://localhost:5173. You'll be sent to `/ar` or `/en` based on your browser language; switch with the button in the top bar.
 
-> Deployed on [Vercel](https://volt-neon.vercel.app/)
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Type-check and build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run the TypeScript compiler without building |
 
-## 📦 API Used
+## Project structure
 
-[**https://fakestoreapi.com/products/category/electronics**](https://fakestoreapi.com/products/category/electronics)
+```
+src/
+├── assets/          Logo and static images
+├── components/      Shared UI: top bar, category sign, footer
+├── data/            Catalogue data (demo data during the frontend phase)
+├── i18n/            Arabic and English strings, locale context, price formatting
+├── layouts/         Page frame shared by every storefront route
+├── pages/           One file per route
+├── styles/          Design tokens and global styles
+├── main.tsx         App entry
+└── router.tsx       Route table
+```
 
-## 📄 How to Use
+Routes live under a language prefix: `/ar/...` and `/en/...`.
 
-1. Clone the repo
-2. Run `npm install`
-3. Run `npm run dev`
-4. Visit `localhost:5173`
+## Design
 
-## 🧠 Author Insight
+The visual direction is **The Downtown Sign**, based on the hand-painted shop signs of downtown Cairo's electronics streets: yellow sign boards, black enamel lettering, and red used only for prices.
 
-This project was built step-by-step to master:
+- [`PRODUCT.md`](PRODUCT.md): who Volt is for, its positioning and product principles
+- [`src/styles/tokens.css`](src/styles/tokens.css): colours, type scale, spacing
 
-- React Context API for managing cart/wishlist
-- Clean, component-based design patterns
-- Responsive UIs with Bootstrap in React
-- Integration with external APIs and animations
-- Vercel deployment and environment preparation
+### Language and direction
 
----
+- Write layout CSS with logical properties (`margin-inline-start`, `padding-block`), never `left` or `right`, so Arabic mirrors automatically.
+- Add every user-facing string to both `ar` and `en` in [`src/i18n/strings.ts`](src/i18n/strings.ts). TypeScript fails the build if one language is missing a key.
+- Format prices with `formatPrice()` from [`src/i18n/locale.ts`](src/i18n/locale.ts).
 
-## 🧑‍💻 Author
+## Workflow
 
-Mahmoud Hany
-
----
-
-**If you like the project, give it a star ⭐ and feel free to fork.**
-
+- `main` is production and deploys to Vercel.
+- Work happens on branches and reaches `main` through a pull request. Each push to a branch gets a Vercel preview URL.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`.
