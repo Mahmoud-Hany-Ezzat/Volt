@@ -1,0 +1,172 @@
+.shopfront {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding: var(--s-5) var(--gutter) 0;
+  display: grid;
+  gap: var(--s-5);
+}
+
+.towerOnly {
+  display: none;
+}
+
+/* The sign board: painted yellow, framed in black, amber lower edge. */
+.board {
+  background: var(--volt-yellow);
+  color: var(--ink-on-yellow);
+  border: var(--frame-heavy) solid var(--enamel);
+  border-block-end-width: calc(var(--frame-heavy) + 4px);
+  box-shadow: inset 0 -10px 0 var(--volt-amber);
+  padding: var(--s-6) var(--s-5) calc(var(--s-6) + 10px);
+}
+
+.headline {
+  font-size: var(--sign-xl);
+  letter-spacing: 0;
+  max-inline-size: 16ch;
+}
+
+.subline {
+  margin-block-start: var(--s-2);
+  font-family: var(--font-sign);
+  font-size: var(--sign-md);
+  line-height: 1.25;
+  color: var(--ink-on-yellow);
+  max-inline-size: 30ch;
+}
+
+/* The ask field: a white enamel strip set into the board. */
+.ask {
+  margin-block-start: var(--s-6);
+  display: flex;
+  flex-wrap: wrap;
+  border: var(--frame) solid var(--enamel);
+  background: var(--paper);
+}
+
+.askInput {
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+  min-block-size: 3.75rem;
+  padding: var(--s-3) var(--s-4);
+  border: 0;
+  background: transparent;
+  font-size: var(--text-lg);
+  color: var(--enamel);
+}
+
+.askInput::placeholder {
+  color: var(--ink-on-wall-muted);
+  opacity: 1;
+}
+
+.askInput:focus-visible {
+  outline: none;
+}
+
+.ask:focus-within {
+  outline: 3px solid var(--enamel);
+  outline-offset: 3px;
+}
+
+.askButton {
+  flex: 1 0 auto;
+  min-block-size: 3.75rem;
+  padding-inline: var(--s-6);
+  border: 0;
+  background: var(--enamel);
+  color: var(--volt-yellow);
+  font-family: var(--font-sign);
+  font-size: var(--sign-sm);
+  line-height: 1;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.askButton:hover {
+  background: var(--enamel-raised);
+}
+
+.askButton:focus-visible {
+  outline-color: var(--volt-yellow);
+  outline-offset: -6px;
+}
+
+.examples {
+  margin-block-start: var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  font-size: var(--text-sm);
+}
+
+.examplesLabel {
+  font-weight: 600;
+}
+
+.exampleList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.example {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-block-size: 2.5rem;
+  padding-inline: var(--s-3);
+  border: var(--frame-thin) solid var(--enamel);
+  background: transparent;
+  color: var(--enamel);
+  font-size: var(--text-sm);
+  text-align: start;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.example:hover {
+  background: var(--enamel);
+  color: var(--volt-yellow);
+}
+
+/* The arrow points toward the reading direction's end. */
+:dir(rtl) .exampleIcon {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 48rem) {
+  .board {
+    padding: var(--s-7) var(--s-7) calc(var(--s-7) + 10px);
+  }
+
+  .askButton {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .stripOnly {
+    display: none;
+  }
+
+  .shopfront {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    align-items: start;
+    gap: var(--s-6);
+    padding-block-start: var(--s-6);
+  }
+
+  .towerOnly {
+    display: block;
+    position: sticky;
+    inset-block-start: calc(var(--lintel-height) + var(--s-5));
+  }
+}
+
+.subline {
+  text-align: match-parent;
+}

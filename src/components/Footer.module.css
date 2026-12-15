@@ -1,0 +1,27 @@
+.footer {
+  margin-block-start: var(--s-9);
+  background: var(--enamel);
+  color: var(--ink-on-black-muted);
+  border-block-start: var(--frame) solid var(--volt-yellow);
+}
+
+.inner {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-6);
+  font-size: var(--text-sm);
+}
+
+.demo {
+  max-inline-size: 60ch;
+}
+
+.mark {
+  font-family: var(--font-sign);
+  font-size: var(--text-lg);
+  color: var(--volt-yellow);
+}

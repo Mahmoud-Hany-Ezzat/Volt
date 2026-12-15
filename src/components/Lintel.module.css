@@ -1,0 +1,93 @@
+.lintel {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: var(--enamel);
+  color: var(--ink-on-black);
+  border-block-end: var(--frame-thin) solid var(--enamel-rule);
+}
+
+.inner {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  block-size: var(--lintel-height);
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+}
+
+.brand {
+  display: block;
+  margin-inline-end: auto;
+}
+
+.utilities {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.utility {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding-inline: var(--s-3);
+  font-size: var(--text-sm);
+  color: var(--ink-on-black-muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease-out);
+}
+
+.utility:hover {
+  color: var(--volt-yellow);
+}
+
+/* On phones the labels stay readable to screen readers, hidden visually. */
+.utilityLabel {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-inline-start: var(--s-2);
+  padding-inline: var(--s-4);
+  border: var(--frame-thin) solid var(--volt-yellow);
+  color: var(--volt-yellow);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.language:hover {
+  background: var(--volt-yellow);
+  color: var(--enamel);
+}
+
+@media (min-width: 48rem) {
+  .utilityLabel {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .utilities {
+    gap: var(--s-2);
+  }
+}

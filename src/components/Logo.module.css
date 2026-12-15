@@ -1,0 +1,15 @@
+.frame {
+  display: block;
+  inline-size: 6.25rem;
+  aspect-ratio: 2.3;
+  overflow: hidden;
+  /* The mark reads left to right in both languages. */
+  direction: ltr;
+}
+
+.frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}

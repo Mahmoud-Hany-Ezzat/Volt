@@ -8,7 +8,7 @@ export function isLocale(value: string | undefined): value is Locale {
 }
 
 const ar = {
-  'brand.tagline': 'قولّنا محتاج إيه… ونقولك تشتري إيه',
+  'brand.tagline': 'قولّنا محتاج إيه، ونقولك تشتري إيه',
   'nav.categories': 'الأقسام',
   'nav.help': 'المساعدة',
   'nav.wishlist': 'المفضلة',
@@ -23,12 +23,12 @@ const ar = {
   'category.gaming': 'ألعاب',
   'category.accessories': 'إكسسوارات',
   'home.askLabel': 'اكتب اللي محتاجه بكلامك',
-  'home.askPlaceholder': 'مثلًا: لابتوب للجامعة ومونتاج خفيف، تحت ٣٥ ألف',
+  'home.askPlaceholder': 'مثلًا: لابتوب للجامعة ومونتاج خفيف، تحت 35 ألف',
   'home.askButton': 'اسأل Volt',
   'home.examples': 'جرّب:',
-  'home.example1': 'موبايل كاميرته حلوة تحت ٢٠ ألف',
+  'home.example1': 'موبايل كاميرته حلوة تحت 20 ألف',
   'home.example2': 'سماعة بلوتوث للجيم',
-  'home.example3': 'شاشة ٥٥ بوصة للماتشات',
+  'home.example3': 'شاشة 55 بوصة للماتشات',
   'stub.title': 'القسم ده لسه بنجهّزه',
   'stub.body': 'الصفحة دي هتتبني في المرحلة الجاية.',
   'stub.back': 'ارجع للرئيسية',
