@@ -31,5 +31,6 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vite": "^7.3.8"
-  }
+  },
+  "description": "Electronics store for Egypt with an AI shopping advisor. Ask in Arabic or English, get the right device and the reasons it fits."
 }
