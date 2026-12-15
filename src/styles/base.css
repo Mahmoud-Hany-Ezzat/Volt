@@ -1,0 +1,116 @@
+@import '@fontsource/lalezar/arabic-400.css';
+@import '@fontsource/lalezar/latin-400.css';
+@import '@fontsource-variable/readex-pro/wght.css';
+@import './tokens.css';
+
+/* Layout uses logical properties (inline/block) so Arabic mirrors for free. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--enamel) var(--wall);
+  accent-color: var(--volt-yellow);
+}
+
+body {
+  min-block-size: 100dvh;
+  background: var(--wall);
+  color: var(--ink-on-wall);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  caret-color: var(--sign-red);
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(ar) body {
+  line-height: 1.75;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-sign);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:lang(ar) :is(h1, h2, h3) {
+  line-height: 1.35;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--volt-yellow);
+  color: var(--enamel);
+}
+
+/* Focus: a painted outline, black on light grounds, yellow on black ones. */
+:focus-visible {
+  outline: 3px solid var(--focus-ring, var(--enamel));
+  outline-offset: 3px;
+}
+
+.on-black {
+  --focus-ring: var(--volt-yellow);
+}
+
+.price {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
