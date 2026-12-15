@@ -1,0 +1,8 @@
+# Store text with LF line endings in the repository, whatever the OS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary
+*.woff2 binary
