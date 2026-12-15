@@ -1,0 +1,48 @@
+import { Link, useLocation } from 'react-router'
+import { Heart, LifeBuoy, ShoppingBag } from 'lucide-react'
+import { useLocale, useT } from '@/i18n/locale'
+import { Logo } from './Logo'
+import styles from './Lintel.module.css'
+
+/** The black strip above the shop sign: brand, utilities and the language switch. */
+export function Lintel() {
+  const locale = useLocale()
+  const t = useT()
+  const { pathname, search } = useLocation()
+  const otherLocale = locale === 'ar' ? 'en' : 'ar'
+  const switchedPath = pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${otherLocale}`) + search
+
+  return (
+    <header className={`${styles.lintel} on-black`}>
+      <div className={styles.inner}>
+        <Link to={`/${locale}`} className={styles.brand} aria-label={t('nav.home')}>
+          <Logo />
+        </Link>
+
+        <nav className={styles.utilities} aria-label={locale === 'ar' ? 'روابط سريعة' : 'Quick links'}>
+          <Link to={`/${locale}/help`} className={styles.utility}>
+            <LifeBuoy aria-hidden size={20} strokeWidth={2} />
+            <span className={styles.utilityLabel}>{t('nav.help')}</span>
+          </Link>
+          <Link to={`/${locale}/wishlist`} className={styles.utility}>
+            <Heart aria-hidden size={20} strokeWidth={2} />
+            <span className={styles.utilityLabel}>{t('nav.wishlist')}</span>
+          </Link>
+          <Link to={`/${locale}/cart`} className={styles.utility}>
+            <ShoppingBag aria-hidden size={20} strokeWidth={2} />
+            <span className={styles.utilityLabel}>{t('nav.cart')}</span>
+          </Link>
+          <Link
+            to={switchedPath}
+            className={styles.language}
+            lang={otherLocale}
+            hrefLang={otherLocale}
+            aria-label={t('nav.switchLanguageLabel')}
+          >
+            {t('nav.switchLanguage')}
+          </Link>
+        </nav>
+      </div>
+    </header>
+  )
+}

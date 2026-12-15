@@ -1,0 +1,25 @@
+.stub {
+  max-inline-size: var(--page-max);
+  margin: var(--s-8) auto 0;
+  padding-inline: var(--gutter);
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+}
+
+.title {
+  font-size: var(--sign-lg);
+}
+
+.back {
+  margin-block-start: var(--s-3);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-5);
+  background: var(--enamel);
+  color: var(--volt-yellow);
+  font-family: var(--font-sign);
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
