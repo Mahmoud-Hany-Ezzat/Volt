@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useMatch, useParams } from 'react-router'
+import { Navigate, Outlet, ScrollRestoration, useMatch, useParams } from 'react-router'
 import { CategorySign } from '@/components/CategorySign'
 import { Footer } from '@/components/Footer'
 import { Lintel } from '@/components/Lintel'
@@ -23,6 +23,8 @@ export function StoreLayout() {
           <Outlet />
         </main>
         <Footer />
+        {/* Every fresh load has the key 'default'; use the path so pages don't share a position. */}
+        <ScrollRestoration getKey={({ key, pathname }) => (key === 'default' ? pathname : key)} />
       </div>
     </LocaleProvider>
   )

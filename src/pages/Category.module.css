@@ -1,0 +1,256 @@
+.page {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding: var(--s-5) var(--gutter) 0;
+}
+
+/* The board: the category's name and what people buy it for. */
+.board {
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + 8px);
+  border: var(--frame-heavy) solid var(--enamel);
+  background: var(--volt-yellow);
+  box-shadow: inset 0 -8px 0 var(--volt-amber);
+  color: var(--ink-on-yellow);
+}
+
+.title {
+  font-size: 2.75rem;
+}
+
+.titleOther {
+  font-size: var(--sign-sm);
+  color: var(--ink-on-yellow-muted);
+}
+
+.needs {
+  margin-block-start: var(--s-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.needsLabel {
+  margin-inline-end: var(--s-2);
+  font-weight: 600;
+}
+
+.need {
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-4);
+  border: var(--frame-thin) solid var(--enamel);
+  background: transparent;
+  font-size: var(--text-sm);
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.need:hover {
+  background: var(--volt-amber);
+}
+
+.need[aria-pressed='true'] {
+  background: var(--enamel);
+  color: var(--volt-yellow);
+}
+
+.layout {
+  margin-block-start: var(--s-5);
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* Filters */
+.filtersToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-block-size: 3rem;
+  border: 0;
+  background: var(--enamel);
+  color: var(--volt-yellow);
+  font-weight: 600;
+  --focus-ring: var(--enamel);
+}
+
+.filters {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.filtersClosed {
+  display: none;
+}
+
+.group {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  padding: 0;
+  margin-block-end: var(--s-1);
+  font-weight: 600;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: 2.75rem;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--enamel);
+}
+
+.priceRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+}
+
+.priceBox {
+  font-size: var(--text-sm);
+}
+
+.priceBox input {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-3);
+  border: var(--frame-thin) solid var(--enamel);
+  border-radius: 0;
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.priceBox input::placeholder {
+  color: #66665e;
+  opacity: 1;
+}
+
+/* Results */
+.results {
+  min-inline-size: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  margin-block-end: var(--s-3);
+  font-size: var(--text-sm);
+}
+
+.count {
+  font-weight: 600;
+}
+
+.clear {
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-inline-start: auto;
+}
+
+.sort select {
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-3);
+  border: var(--frame-thin) solid var(--enamel);
+  border-radius: 0;
+  background: var(--paper);
+}
+
+.demo {
+  flex-basis: 100%;
+  color: var(--ink-on-wall-muted);
+}
+
+/* Bands share one frame, like boards bolted to the same wall. */
+.bands {
+  list-style: none;
+  padding: 0;
+  border: var(--frame) solid var(--enamel);
+}
+
+.bands li + li {
+  border-block-start: var(--frame) solid var(--enamel);
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border: var(--frame) solid var(--enamel);
+  background: var(--paper);
+}
+
+.message :is(h1, h2) {
+  font-size: var(--sign-sm);
+}
+
+.action {
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-5);
+  border: 0;
+  background: var(--enamel);
+  color: var(--volt-yellow);
+  font-weight: 600;
+}
+
+.boardLoading {
+  min-block-size: 9rem;
+}
+
+.bandsLoading {
+  margin-block-start: var(--s-5);
+  min-block-size: 70vh;
+  border: var(--frame) solid var(--enamel);
+  background: var(--paper);
+}
+
+@media (min-width: 48rem) {
+  .board {
+    padding: var(--s-5) var(--s-5) calc(var(--s-5) + 8px);
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--s-6);
+  }
+
+  .filtersToggle {
+    display: none;
+  }
+
+  .filters {
+    display: grid;
+  }
+
+  .check {
+    min-block-size: 2.25rem;
+  }
+}

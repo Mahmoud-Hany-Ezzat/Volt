@@ -1,0 +1,233 @@
+import type { ProductOf } from '../types.ts'
+import { demoOffer, demoReview } from './demo.ts'
+
+export const audio: ProductOf<'audio'>[] = [
+  {
+    slug: 'sony-wh-1000xm5',
+    category: 'audio',
+    brand: 'Sony',
+    name: { ar: 'سوني WH-1000XM5', en: 'Sony WH-1000XM5' },
+    description: {
+      ar: 'سماعة فوق الودن بعزل ضوضاء، بتشتغل 30 ساعة والعزل شغال. مناسبة للسفر والمكاتب المفتوحة.',
+      en: 'Over-ear headphones with noise cancelling that last 30 hours with it switched on. They suit flights and open offices.',
+    },
+    goodToKnow: {
+      ar: 'سوني مش معلنة مقاومة مية ليها، فمش هي اختيار الجيم. ولو شغّلت LDAC هتقفل التوصيل بجهازين في نفس الوقت.',
+      en: 'Sony lists no water rating, so choose something else for the gym. Using the LDAC codec means turning off the two-device connection.',
+    },
+    useCases: ['travel', 'work', 'music', 'calls'],
+    specs: {
+      form: 'over-ear',
+      noiseCancelling: true,
+      batteryHours: 40,
+      batteryHoursAncOn: 30,
+      codecs: ['LDAC', 'AAC', 'SBC'],
+      multipoint: true,
+      weightG: 250,
+    },
+    compatibility: {
+      ports: [
+        { type: 'usb-c', count: 1 },
+        { type: 'audio-3.5mm', count: 1 },
+      ],
+      bluetooth: '5.2',
+      charging: { connectors: ['usb-c'] },
+    },
+    specSources: ['https://www.sony.co.uk/electronics/headband-headphones/wh-1000xm5/specifications'],
+    offer: demoOffer(15999, 10),
+    reviews: [
+      demoReview(5, 'en', 'Wore them from Cairo to London and arrived without a headache.'),
+      demoReview(5, 'ar', 'بتعزل صوت المكتب كله. الشحن بيقعد أسبوع معايا.'),
+      demoReview(4, 'ar', 'صوتها ممتاز ومريحة، بس بتسخّن الودن في الصيف.'),
+    ],
+  },
+  {
+    slug: 'sony-wh-ch520',
+    category: 'audio',
+    brand: 'Sony',
+    name: { ar: 'سوني WH-CH520', en: 'Sony WH-CH520' },
+    description: {
+      ar: 'سماعة خفيفة على الودن، 147 جرام، وبطارية لحد 50 ساعة. بتتوصل بالموبايل واللابتوب مع بعض.',
+      en: 'Light on-ear headphones at 147g with up to 50 hours of battery. They stay connected to a phone and a laptop together.',
+    },
+    goodToKnow: {
+      ar: 'مفيهاش عزل ضوضاء، فهتسمع اللي حواليك.',
+      en: 'There is no noise cancelling, so you will hear what is around you.',
+    },
+    useCases: ['university', 'music', 'calls', 'everyday'],
+    specs: {
+      form: 'on-ear',
+      noiseCancelling: false,
+      batteryHours: 50,
+      codecs: ['AAC', 'SBC'],
+      multipoint: true,
+      weightG: 147,
+    },
+    compatibility: {
+      ports: [{ type: 'usb-c', count: 1 }],
+      bluetooth: '5.2',
+      charging: { connectors: ['usb-c'] },
+    },
+    specSources: ['https://www.sony.ca/en/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications'],
+    offer: demoOffer(2799, 40),
+    reviews: [
+      demoReview(4, 'ar', 'بشحنها كل أسبوعين تقريبًا. خفيفة ومناسبة للمحاضرات الأونلاين.'),
+      demoReview(4, 'en', 'Great for the price. They press on my ears a little after two hours.'),
+      demoReview(5, 'ar', 'صوت نضيف في المكالمات وسعرها حلو.'),
+    ],
+  },
+  {
+    slug: 'apple-airpods-pro-2-usb-c',
+    category: 'audio',
+    brand: 'Apple',
+    name: { ar: 'إيربودز برو 2 بعلبة USB-C', en: 'Apple AirPods Pro 2, USB-C case' },
+    description: {
+      ar: 'سماعات آبل بعزل ضوضاء ومقاومة عرق وتراب IP54. بتكمّل 6 ساعات، و30 ساعة مع العلبة.',
+      en: 'Apple’s noise-cancelling earbuds, rated IP54 against dust and sweat. They last 6 hours, or 30 with the case.',
+    },
+    goodToKnow: {
+      ar: 'بتشتغل مع أندرويد كسماعة بلوتوث عادية، بس مميزات كتير منها محتاجة آيفون.',
+      en: 'They work as ordinary Bluetooth earbuds with Android, but many of the features need an iPhone.',
+    },
+    useCases: ['calls', 'music', 'gym', 'travel'],
+    specs: {
+      form: 'earbuds',
+      noiseCancelling: true,
+      batteryHoursAncOn: 6,
+      batteryHoursWithCase: 30,
+      ingressRating: 'IP54',
+      weightG: 5.3,
+    },
+    compatibility: {
+      ports: [{ type: 'usb-c', count: 1 }],
+      bluetooth: '5.3',
+      charging: { connectors: ['usb-c'], wireless: { standards: ['magsafe', 'qi'] } },
+      worksWith: ['ios', 'macos', 'android'],
+    },
+    specSources: ['https://support.apple.com/en-us/111834'],
+    offer: demoOffer(11499, 15),
+    reviews: [
+      demoReview(5, 'ar', 'مع الآيفون بتتوصل لوحدها، والعزل في المترو ممتاز.'),
+      demoReview(5, 'en', 'I use them for calls all day and top them up in the case at lunch.'),
+      demoReview(3, 'ar', 'استخدمتها على سامسونج وحسيت إني مش واخد كل مميزاتها.'),
+    ],
+  },
+  {
+    slug: 'samsung-galaxy-buds-fe',
+    category: 'audio',
+    brand: 'Samsung',
+    name: { ar: 'سامسونج جالاكسي بادز FE', en: 'Samsung Galaxy Buds FE' },
+    description: {
+      ar: 'سماعات بعزل ضوضاء بسعر متوسط، 6 ساعات والعزل شغال و9 من غيره. وبتستخدم كوديك سامسونج الخاص مع موبايلات جالاكسي.',
+      en: 'Mid-priced earbuds with noise cancelling, good for 6 hours with it on and 9 with it off. They use Samsung’s own codec with Galaxy phones.',
+    },
+    goodToKnow: {
+      ar: 'مقاومة المية IPX2، يعني عرق خفيف بس. والعلبة بتشحن بالكابل، مفيش لاسلكي.',
+      en: 'The IPX2 rating covers light sweat only. The case charges by cable, not wirelessly.',
+    },
+    useCases: ['everyday', 'music', 'calls'],
+    specs: {
+      form: 'earbuds',
+      noiseCancelling: true,
+      batteryHours: 9,
+      batteryHoursAncOn: 6,
+      batteryHoursWithCase: 30,
+      codecs: ['SSC', 'AAC', 'SBC'],
+      ingressRating: 'IPX2',
+      weightG: 5.6,
+    },
+    compatibility: {
+      ports: [{ type: 'usb-c', count: 1 }],
+      bluetooth: '5.2',
+      charging: { connectors: ['usb-c'] },
+    },
+    specSources: [
+      'https://www.samsung.com/uk/audio-sound/galaxy-buds/galaxy-buds-fe-graphite-sm-r400nzaaeua/',
+      'https://www.samsung.com/ae/support/mobile-devices/galaxy-buds-fe-specifications-and-design/',
+    ],
+    offer: demoOffer(3999, 26),
+    reviews: [
+      demoReview(4, 'ar', 'ثابتة في الودن والعزل كويس على سعرها.'),
+      demoReview(4, 'en', 'Paired with my Galaxy in seconds. Case feels a bit light.'),
+      demoReview(3, 'ar', 'كنت فاكر العلبة بتشحن لاسلكي وطلعت لأ.'),
+    ],
+  },
+  {
+    slug: 'soundcore-liberty-4-nc',
+    category: 'audio',
+    brand: 'Soundcore',
+    name: { ar: 'ساوندكور ليبرتي 4 NC', en: 'Soundcore Liberty 4 NC' },
+    description: {
+      ar: 'سماعات بلوتوث للجيم والمواصلات: مقاومة عرق IPX4، و10 ساعات في الشحنة، و50 مع العلبة. العلبة بتشحن لاسلكي.',
+      en: 'Bluetooth earbuds for the gym and the commute, with an IPX4 sweat rating, 10 hours per charge and 50 with the case. The case charges wirelessly.',
+    },
+    goodToKnow: {
+      ar: 'الـ10 ساعات من غير عزل. موقع Trusted Reviews سجّل حوالي 8 والعزل شغال، و5 مع LDAC.',
+      en: 'The 10 hours are without noise cancelling. Trusted Reviews reports about 8 with it on, and 5 with LDAC as well.',
+    },
+    useCases: ['gym', 'music', 'travel', 'everyday'],
+    specs: {
+      form: 'earbuds',
+      noiseCancelling: true,
+      batteryHours: 10,
+      batteryHoursAncOn: 8,
+      batteryHoursWithCase: 50,
+      codecs: ['LDAC'],
+      ingressRating: 'IPX4',
+    },
+    compatibility: {
+      ports: [{ type: 'usb-c', count: 1 }],
+      bluetooth: '5.3',
+      charging: { connectors: ['usb-c'], wireless: { standards: ['qi'] } },
+    },
+    specSources: [
+      'https://www.soundcore.com/pages/liberty-4-nc',
+      'https://www.trustedreviews.com/reviews/anker-soundcore-liberty-4-nc',
+      'https://reviewed.com/headphones/content/anker-soundcore-liberty-4-nc-earbuds-review',
+    ],
+    offer: demoOffer(3499, 18),
+    reviews: [
+      demoReview(5, 'ar', 'بجري بيها كل يوم ومبتقعش. البطارية مبتخلصش.'),
+      demoReview(4, 'en', 'Good bass for workouts and I charge the case about once a week.'),
+      demoReview(4, 'ar', 'أحسن قيمة لقيتها تحت 4 آلاف.'),
+    ],
+  },
+  {
+    slug: 'jbl-flip-6',
+    category: 'audio',
+    brand: 'JBL',
+    name: { ar: 'جي بي إل فليب 6', en: 'JBL Flip 6' },
+    description: {
+      ar: 'سماعة محمولة 30 وات ومقاومة للمية والتراب IP67، فتاخدها البحر وتشطفها لما ترجع. 12 ساعة تشغيل.',
+      en: 'A 30W portable speaker rated IP67 against water and dust, so you can take it to the beach and rinse it off afterwards. It plays for up to 12 hours.',
+    },
+    goodToKnow: {
+      ar: 'JBL نزّلت بعدها Flip 7، فقارن السعرين قبل ما تشتري.',
+      en: 'JBL has since released the Flip 7, so compare prices before you buy.',
+    },
+    useCases: ['music', 'travel'],
+    specs: {
+      form: 'speaker',
+      noiseCancelling: false,
+      batteryHours: 12,
+      outputWatts: 30,
+      ingressRating: 'IP67',
+      weightG: 550,
+    },
+    compatibility: {
+      ports: [{ type: 'usb-c', count: 1 }],
+      bluetooth: '5.1',
+      charging: { connectors: ['usb-c'], maxWatts: 15 },
+    },
+    specSources: [
+      'https://support.jbl.com/ca/en/speakers/speakers-portable/FLIP-6-.html',
+      'https://cdwg.com/product/jbl-flip-6-portable-waterproof-speaker-gray/7078294',
+    ],
+    offer: demoOffer(5299, 22),
+    reviews: [
+      demoReview(5, 'ar', 'أخدتها الساحل ووقعت في المية وكمّلت عادي.'),
+      demoReview(4, 'en', 'Loud enough for a balcony with ten people.'),
+      demoReview(5, 'ar', 'حجمها صغير وصوتها مالي الأوضة.'),
+    ],
+  },
+]

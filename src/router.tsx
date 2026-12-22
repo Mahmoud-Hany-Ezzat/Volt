@@ -1,6 +1,11 @@
 import { createBrowserRouter } from 'react-router'
 import { LocaleRedirect, StoreLayout } from '@/layouts/StoreLayout'
+import { Category } from '@/pages/Category'
+import { loadCategory } from '@/pages/categoryQuery'
 import { Home } from '@/pages/Home'
+import { LoadError, PageSkeleton } from '@/pages/PageStates'
+import { Product } from '@/pages/Product'
+import { loadProduct } from '@/pages/productQuery'
 import { NotFound, Stub } from '@/pages/Stub'
 
 export const router = createBrowserRouter([
@@ -11,8 +16,20 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'search', element: <Stub /> },
-      { path: 'c/:category', element: <Stub /> },
-      { path: 'p/:slug', element: <Stub /> },
+      {
+        path: 'c/:category',
+        loader: loadCategory,
+        element: <Category />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
+      {
+        path: 'p/:slug',
+        loader: loadProduct,
+        element: <Product />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
       { path: 'compare', element: <Stub /> },
       { path: 'cart', element: <Stub /> },
       { path: 'wishlist', element: <Stub /> },

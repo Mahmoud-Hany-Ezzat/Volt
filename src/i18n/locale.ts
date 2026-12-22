@@ -1,4 +1,4 @@
-import { createContext, use } from 'react'
+import { createContext, use, useEffect } from 'react'
 import { strings, type Locale, type StringKey } from './strings'
 
 export const STORAGE_KEY = 'volt.locale'
@@ -13,7 +13,20 @@ export function useLocale(): Locale {
 
 export function useT() {
   const locale = useLocale()
-  return (key: StringKey) => strings[locale][key]
+  return (key: StringKey, values: Record<string, string | number> = {}) =>
+    strings[locale][key].replace(/\{(\w+)\}/g, (slot, name: string) => String(values[name] ?? slot))
+}
+
+export type Translate = ReturnType<typeof useT>
+
+/** Names the browser tab after the page, and gives the name back on leaving. */
+export function useTitle(title: string) {
+  useEffect(() => {
+    document.title = `${title} | Volt`
+    return () => {
+      document.title = 'Volt'
+    }
+  }, [title])
 }
 
 /** The saved language, else the browser's, else Arabic. */

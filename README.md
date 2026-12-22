@@ -6,11 +6,11 @@
 
 Volt is an electronics store for Egypt that helps people buy the right device, not the most expensive one. Shoppers describe what they need in their own words, in Arabic or English, and Volt answers with a short list of products, the reason each one fits, and the spec, review or policy behind that reason.
 
-> **Status:** in development. The storefront is being rebuilt on the `frontend` branch with demo product data. Products, prices and ratings shown in the app are sample data.
+> **Status:** in development. The storefront is being rebuilt on the `frontend` branch with demo product data. Product models and their specs are real; prices, stock and reviews are sample data.
 
 ## Planned features
 
-Built so far: the bilingual storefront shell and the ask box. The rest is in progress.
+Built so far: the bilingual storefront shell, the ask box, category pages with filters and sorting, and product pages. The rest is in progress.
 
 - **Ask in plain words.** "A laptop for university and light editing, under 35,000 EGP" becomes real filters: category, budget, use.
 - **Answers with evidence.** Every recommendation links to the spec, review or store policy it came from.
@@ -58,6 +58,7 @@ Open http://localhost:5173. You'll be sent to `/ar` or `/en` based on your brows
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run the TypeScript compiler without building |
+| `npm test` | Check the catalogue data and the functions that read it |
 
 ## Project structure
 

@@ -14,7 +14,8 @@ The owner is learning Git through this project.
 - **Amend or rewrite only commits that haven't been pushed.** Once a commit is on GitHub, fix it with a new commit. Never force-push.
 - **Check before committing:** `npm run typecheck`, `npm run lint` and `npm run build` must pass. Don't pipe their output through `tail` in a way that hides a failing exit code.
 - **Branches:** `main` is production and deploys to Vercel. Work happens on branches (currently `frontend`) and reaches `main` only through a pull request. Pushes to a branch update its open PR and its Vercel preview.
-- **Push after committing** on the working branch so the open PR stays current.
+- **Push after committing** on the working branch so the open PR stays current. Before saying a push "updates the PR", check the PR is still open: once a PR is merged, new commits on the branch need a new PR.
+- **After the owner merges a PR,** update local `main` (`git switch main`, `git pull`), then fast-forward the working branch to it (`git switch frontend`, `git merge --ff-only main`) and push.
 - **Pull requests:** the owner opens and merges PRs themself, to practise. Draft the title and description for them to paste. Never merge or close a PR.
 - The GitHub CLI (`gh`) is not installed; read PR status through GitHub's public API or ask the owner.
 
