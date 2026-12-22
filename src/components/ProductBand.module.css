@@ -1,0 +1,132 @@
+.band {
+  position: relative;
+  display: grid;
+  background: var(--paper);
+}
+
+.about {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-4);
+}
+
+.name {
+  font-size: var(--sign-sm);
+}
+
+.link {
+  text-decoration: none;
+}
+
+/* The whole band opens the product. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.band:hover .link {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 4px solid var(--enamel);
+  outline-offset: -8px;
+}
+
+.description,
+.catch {
+  max-inline-size: 68ch;
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+}
+
+.specs dt {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--ink-on-wall-muted);
+}
+
+.specs dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.catch {
+  font-size: var(--text-sm);
+  color: var(--ink-on-wall-muted);
+}
+
+.catch strong {
+  font-weight: 600;
+  color: var(--ink-on-wall);
+}
+
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  padding: 0 var(--s-4) var(--s-4);
+  font-size: var(--text-sm);
+}
+
+.plate {
+  padding: var(--s-2) var(--s-4);
+  border: var(--frame-thin) solid var(--enamel);
+  background: var(--sign-red);
+  color: #fff;
+  font-family: var(--font-sign);
+  font-size: 1.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.stock {
+  font-weight: 600;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+/* Sold out: the plate loses its paint, the text stays readable. */
+.soldOut .plate {
+  background: var(--wall);
+  color: var(--ink-on-wall-muted);
+}
+
+@media (min-width: 48rem) {
+  .band {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+  }
+
+  .about {
+    padding: var(--s-5);
+  }
+
+  .offer {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: var(--s-5) 0 var(--s-5);
+    padding-inline-end: var(--s-5);
+    text-align: center;
+  }
+
+  .rating {
+    justify-content: center;
+  }
+}

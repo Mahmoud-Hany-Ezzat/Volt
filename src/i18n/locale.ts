@@ -13,8 +13,11 @@ export function useLocale(): Locale {
 
 export function useT() {
   const locale = useLocale()
-  return (key: StringKey) => strings[locale][key]
+  return (key: StringKey, values: Record<string, string | number> = {}) =>
+    strings[locale][key].replace(/\{(\w+)\}/g, (slot, name: string) => String(values[name] ?? slot))
 }
+
+export type Translate = ReturnType<typeof useT>
 
 /** The saved language, else the browser's, else Arabic. */
 export function preferredLocale(): Locale {

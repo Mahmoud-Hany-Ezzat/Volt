@@ -27,7 +27,7 @@ export function CategorySign({ variant }: { variant: 'tower' | 'strip' }) {
           <li key={category.slug}>
             <NavLink
               to={`/${locale}/c/${category.slug}`}
-              className={({ isActive }) => (isActive ? `${styles.item} ${styles.active}` : styles.item)}
+              className={({ isActive, isPending }) => (isActive || isPending ? `${styles.item} ${styles.active}` : styles.item)}
             >
               <span className={styles.primary}>{t(category.label)}</span>
               <span className={styles.secondary} lang={other} dir={other === 'ar' ? 'rtl' : 'ltr'} aria-hidden>

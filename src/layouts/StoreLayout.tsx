@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useMatch, useParams } from 'react-router'
+import { Navigate, Outlet, ScrollRestoration, useMatch, useParams } from 'react-router'
 import { CategorySign } from '@/components/CategorySign'
 import { Footer } from '@/components/Footer'
 import { Lintel } from '@/components/Lintel'
@@ -23,6 +23,7 @@ export function StoreLayout() {
           <Outlet />
         </main>
         <Footer />
+        <ScrollRestoration />
       </div>
     </LocaleProvider>
   )
