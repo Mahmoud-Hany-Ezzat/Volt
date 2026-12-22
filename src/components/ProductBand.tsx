@@ -4,11 +4,12 @@ import { getRating } from '@/data/catalog'
 import type { Product } from '@/data/types'
 import { keySpecs } from '@/i18n/keySpecs'
 import { formatPrice, useLocale, useT } from '@/i18n/locale'
+import { ProductPicture } from './ProductPicture'
 import styles from './ProductBand.module.css'
 
 const LOW_STOCK = 5
 
-/** One product as a full-width sign band: what it is, the catch, and the price plate. */
+/** One product as a full-width sign band: its picture, what it is, the catch, and the price plate. */
 export function ProductBand({ product }: { product: Product }) {
   const locale = useLocale()
   const t = useT()
@@ -18,12 +19,15 @@ export function ProductBand({ product }: { product: Product }) {
 
   return (
     <article className={soldOut ? `${styles.band} ${styles.soldOut}` : styles.band}>
+      <div className={styles.picture}>
+        <ProductPicture product={product} />
+      </div>
+      <h2 className={styles.name}>
+        <Link to={`/${locale}/p/${product.slug}`} className={styles.link}>
+          {product.name[locale]}
+        </Link>
+      </h2>
       <div className={styles.about}>
-        <h2 className={styles.name}>
-          <Link to={`/${locale}/p/${product.slug}`} className={styles.link}>
-            {product.name[locale]}
-          </Link>
-        </h2>
         <p className={styles.description}>{product.description[locale]}</p>
         <dl className={styles.specs}>
           {keySpecs(product, t).map(({ label, value }) => (

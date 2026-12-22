@@ -13,4 +13,4 @@ Job: narrow six or more products to one or two worth opening, starting from a ne
 
 Structure: a yellow board carries the category name and the "what's it for?" buttons. Below it, filters sit beside the results; on phones they open from a button. Products are full-width bands stacked in one black frame, each with key specs, the catch, and a red price plate.
 
-Constraints: no product photos yet, so no image slots. Prices, stock and reviews are demo and say so above the results. No cart or compare buttons until those pages work. Filter state lives in the URL and survives the language switch.
+Constraints: no product photos yet, so each band shows a drawing of its product type on a small yellow board; a `photo` on the product replaces it. Prices, stock and reviews are demo and say so above the results. No cart or compare buttons until those pages work. Filter state lives in the URL and survives the language switch.

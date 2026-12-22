@@ -218,6 +218,11 @@ interface ProductBase {
   goodToKnow: Localized
   useCases: UseCase[]
   compatibility: Compatibility
+  /**
+   * Path to a photo of this exact model that we have the right to use.
+   * Until there is one, pages show a drawing of the product's type.
+   */
+  photo?: string
   /** Pages the specs were checked against. */
   specSources: string[]
   offer: Offer

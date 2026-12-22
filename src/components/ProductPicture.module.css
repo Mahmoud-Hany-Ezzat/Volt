@@ -1,0 +1,35 @@
+.drawing,
+.photo {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+}
+
+.photo {
+  object-fit: contain;
+}
+
+/* Painted in the sign's own colours: black line, white enamel, amber shade. */
+.drawing {
+  fill: var(--paper);
+  stroke: var(--enamel);
+  stroke-width: 5;
+}
+
+.ink {
+  fill: var(--enamel);
+}
+
+.amber {
+  fill: var(--volt-amber);
+}
+
+.line {
+  fill: none;
+}
+
+.dot,
+.bolt {
+  fill: var(--enamel);
+  stroke: none;
+}
