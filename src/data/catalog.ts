@@ -2,7 +2,7 @@
  * How pages read products. Everything here is async and returns plain data, so the
  * backend can replace the inside of these functions without the pages changing.
  */
-import type { CategorySlug, Product, SpecsByCategory, UseCase } from './types.ts'
+import type { AccessorySpecs, AudioSpecs, CategorySlug, GamingSpecs, Product, SpecsByCategory, UseCase } from './types.ts'
 
 type NumericKeys<T> = {
   [K in keyof T]-?: NonNullable<T[K]> extends number ? K : never
@@ -10,6 +10,9 @@ type NumericKeys<T> = {
 
 /** Every spec that is a number, in any category: 'ramGb', 'displayInches', 'weightG'… */
 export type NumericSpec = { [C in CategorySlug]: NumericKeys<SpecsByCategory[C]> }[CategorySlug]
+
+/** What a product is within a mixed category such as audio or accessories. */
+export type ProductKind = AudioSpecs['form'] | GamingSpecs['kind'] | AccessorySpecs['kind']
 
 export interface Range {
   min?: number
@@ -19,6 +22,8 @@ export interface Range {
 export interface ProductFilters {
   /** Matches any of these brands. */
   brands?: string[]
+  /** Matches any of these kinds, e.g. 'earbuds' or 'console'. See getKind. */
+  kinds?: ProductKind[]
   /** Must suit all of these uses. */
   useCases?: UseCase[]
   price?: Range
@@ -39,6 +44,8 @@ export interface ProductQuery<C extends CategorySlug = CategorySlug> {
 
 export interface FilterOptions {
   brands: string[]
+  /** Empty for categories where every product is the same kind of thing. */
+  kinds: ProductKind[]
   useCases: UseCase[]
   price: { min: number; max: number }
 }
@@ -78,9 +85,17 @@ export async function getFilterOptions(category: CategorySlug): Promise<FilterOp
   const prices = products.map((product) => product.offer.priceEgp)
   return {
     brands: [...new Set(products.map((product) => product.brand))].sort(),
+    kinds: [...new Set(products.flatMap((product) => getKind(product) ?? []))].sort(),
     useCases: [...new Set(products.flatMap((product) => product.useCases))].sort(),
     price: { min: Math.min(...prices), max: Math.max(...prices) },
   }
+}
+
+/** The product's kind, or undefined for phones, laptops and TVs. */
+export function getKind({ specs }: Product): ProductKind | undefined {
+  if ('form' in specs) return specs.form
+  if ('kind' in specs) return specs.kind
+  return undefined
 }
 
 /** Average rating to one decimal place, or undefined when there are no reviews. */
@@ -91,8 +106,12 @@ export function getRating({ reviews }: Product): { average: number; count: numbe
 }
 
 function matches(product: Product, filters: ProductFilters): boolean {
-  const { brands, useCases, price, inStock, minRating, specs } = filters
+  const { brands, kinds, useCases, price, inStock, minRating, specs } = filters
   if (brands?.length && !brands.includes(product.brand)) return false
+  if (kinds?.length) {
+    const kind = getKind(product)
+    if (!kind || !kinds.includes(kind)) return false
+  }
   if (useCases && !useCases.every((useCase) => product.useCases.includes(useCase))) return false
   if (price && !inRange(product.offer.priceEgp, price)) return false
   if (inStock && product.offer.stock === 0) return false

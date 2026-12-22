@@ -83,6 +83,13 @@ test('brand, stock and rating filters work', async () => {
   }
 })
 
+test('kinds split mixed categories and stay empty elsewhere', async () => {
+  const found = await listProducts({ category: 'audio', filters: { kinds: ['speaker', 'on-ear'] } })
+  assert.deepEqual(slugs(found), ['sony-wh-ch520', 'jbl-flip-6'])
+  assert.deepEqual((await getFilterOptions('audio'))?.kinds, ['earbuds', 'on-ear', 'over-ear', 'speaker'])
+  assert.deepEqual((await getFilterOptions('tvs'))?.kinds, [])
+})
+
 test('sorting works and does not reorder the catalogue', async () => {
   const before = slugs(await listProducts())
   const prices = (await listProducts({ sort: 'price-asc' })).map((product) => product.offer.priceEgp)
