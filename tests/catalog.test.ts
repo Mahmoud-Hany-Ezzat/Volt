@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { getFilterOptions, getProduct, getProducts, getRating, listProducts } from '../src/data/catalog.ts'
+import { getAlternatives, getFilterOptions, getProduct, getProducts, getRating, listProducts } from '../src/data/catalog.ts'
 import { categorySlugs } from '../src/data/types.ts'
 
 const all = await listProducts()
@@ -88,6 +88,17 @@ test('kinds split mixed categories and stay empty elsewhere', async () => {
   assert.deepEqual(slugs(found), ['sony-wh-ch520', 'jbl-flip-6'])
   assert.deepEqual((await getFilterOptions('audio'))?.kinds, ['earbuds', 'on-ear', 'over-ear', 'speaker'])
   assert.deepEqual((await getFilterOptions('tvs'))?.kinds, [])
+})
+
+test('alternatives are in stock, the same type, and closest in price first', async () => {
+  const iphone13 = await getProduct('apple-iphone-13-128gb')
+  assert.deepEqual(slugs(await getAlternatives(iphone13!)), [
+    'samsung-galaxy-s24-256gb',
+    'samsung-galaxy-a55-5g-256gb',
+    'nothing-phone-2a-128gb',
+  ])
+  // The only controller has nothing of its type to compare with.
+  assert.deepEqual(await getAlternatives((await getProduct('sony-dualsense-controller'))!), [])
 })
 
 test('sorting works and does not reorder the catalogue', async () => {

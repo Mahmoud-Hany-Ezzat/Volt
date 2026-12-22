@@ -78,6 +78,15 @@ export async function listProducts<C extends CategorySlug = CategorySlug>({
     .sort(comparators[sort])
 }
 
+/** In-stock products of the same type, closest in price first. */
+export async function getAlternatives(product: Product, limit = 3): Promise<Product[]> {
+  const distance = (other: Product) => Math.abs(other.offer.priceEgp - product.offer.priceEgp)
+  return (await listProducts({ category: product.category, filters: { inStock: true } }))
+    .filter((other) => other.slug !== product.slug && getKind(other) === getKind(product))
+    .sort((a, b) => distance(a) - distance(b))
+    .slice(0, limit)
+}
+
 /** What the filter panel can offer for a category, or undefined when it has no products. */
 export async function getFilterOptions(category: CategorySlug): Promise<FilterOptions | undefined> {
   const products = await listProducts({ category })
