@@ -1,7 +1,8 @@
 import type { StringKey } from '@/i18n/strings'
+import type { CategorySlug } from './types'
 
 export interface Category {
-  slug: string
+  slug: CategorySlug
   label: StringKey
 }
 
