@@ -23,7 +23,8 @@ export function StoreLayout() {
           <Outlet />
         </main>
         <Footer />
-        <ScrollRestoration />
+        {/* Every fresh load has the key 'default'; use the path so pages don't share a position. */}
+        <ScrollRestoration getKey={({ key, pathname }) => (key === 'default' ? pathname : key)} />
       </div>
     </LocaleProvider>
   )

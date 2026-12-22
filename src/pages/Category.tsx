@@ -1,19 +1,16 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import {
-  isRouteErrorResponse,
   useLoaderData,
   useLocation,
   useNavigation,
-  useRouteError,
   useSearchParams,
 } from 'react-router'
 import { SlidersHorizontal } from 'lucide-react'
 import { ProductBand } from '@/components/ProductBand'
 import { categories } from '@/data/categories'
-import { formatPrice, useLocale, useT } from '@/i18n/locale'
+import { formatPrice, useLocale, useT, useTitle } from '@/i18n/locale'
 import { strings } from '@/i18n/strings'
 import { filterParams, quickSpecs, sorts, type loadCategory } from './categoryQuery'
-import { NotFound } from './Stub'
 import styles from './Category.module.css'
 
 export function Category() {
@@ -28,12 +25,7 @@ export function Category() {
   const label = categories.find(({ slug }) => slug === category)!.label
   const activeCount = [...params.keys()].filter((key) => filterParams.includes(key)).length
 
-  useEffect(() => {
-    document.title = `${t(label)} | Volt`
-    return () => {
-      document.title = 'Volt'
-    }
-  })
+  useTitle(t(label))
 
   function clearFilters() {
     setParam((next) => filterParams.forEach((name) => next.delete(name)))
@@ -266,34 +258,5 @@ function Check({ children, ...input }: { checked: boolean; onChange: () => void;
       <input type="checkbox" {...input} />
       {children}
     </label>
-  )
-}
-
-export function CategorySkeleton() {
-  const t = useT()
-  return (
-    <div className={styles.page} role="status">
-      <span className="visually-hidden">{t('category.loading')}</span>
-      <div className={`${styles.board} ${styles.boardLoading}`} />
-      <div className={styles.bandsLoading} />
-    </div>
-  )
-}
-
-export function CategoryError() {
-  const error = useRouteError()
-  const t = useT()
-  if (isRouteErrorResponse(error) && error.status === 404) return <NotFound />
-
-  return (
-    <div className={styles.page}>
-      <div className={styles.message} role="alert">
-        <h1>{t('error.title')}</h1>
-        <p>{t('error.body')}</p>
-        <button type="button" className={styles.action} onClick={() => window.location.reload()}>
-          {t('error.retry')}
-        </button>
-      </div>
-    </div>
   )
 }

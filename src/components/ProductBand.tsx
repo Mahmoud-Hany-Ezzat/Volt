@@ -2,15 +2,14 @@ import { Link } from 'react-router'
 import { Star } from 'lucide-react'
 import { getRating } from '@/data/catalog'
 import type { Product } from '@/data/types'
-import { keySpecs } from '@/i18n/keySpecs'
+import { keySpecs } from '@/i18n/productSpecs'
 import { formatPrice, useLocale, useT } from '@/i18n/locale'
 import { ProductPicture } from './ProductPicture'
+import { Stock } from './Stock'
 import styles from './ProductBand.module.css'
 
-const LOW_STOCK = 5
-
 /** One product as a full-width sign band: its picture, what it is, the catch, and the price plate. */
-export function ProductBand({ product }: { product: Product }) {
+export function ProductBand({ product, heading: Heading = 'h2' }: { product: Product; heading?: 'h2' | 'h3' }) {
   const locale = useLocale()
   const t = useT()
   const rating = getRating(product)
@@ -22,11 +21,11 @@ export function ProductBand({ product }: { product: Product }) {
       <div className={styles.picture}>
         <ProductPicture product={product} />
       </div>
-      <h2 className={styles.name}>
+      <Heading className={styles.name}>
         <Link to={`/${locale}/p/${product.slug}`} className={styles.link}>
           {product.name[locale]}
         </Link>
-      </h2>
+      </Heading>
       <div className={styles.about}>
         <p className={styles.description}>{product.description[locale]}</p>
         <dl className={styles.specs}>
@@ -47,11 +46,7 @@ export function ProductBand({ product }: { product: Product }) {
       <div className={styles.offer}>
         <p className={`${styles.plate} price`}>{formatPrice(priceEgp, locale)}</p>
         <p className={styles.stock}>
-          {soldOut
-            ? t('product.soldOut')
-            : stock <= LOW_STOCK
-              ? t('product.lowStock', { n: stock })
-              : t('product.inStock')}
+          <Stock count={stock} />
         </p>
         {rating && (
           <p className={styles.rating}>
