@@ -65,7 +65,8 @@ export type Platform =
 export type WirelessStandard = 'magsafe' | 'qi' | 'qi2'
 
 export interface Compatibility {
-  ports: Port[]
+  /** Left out when no source lists them. */
+  ports?: Port[]
   /** Bluetooth version, e.g. "5.3". */
   bluetooth?: string
   /** How the product itself is charged. */
@@ -119,7 +120,7 @@ export interface LaptopSpecs {
   ramUpgradable?: boolean
   storageGb: number
   batteryWh?: number
-  os?: 'macos' | 'windows'
+  os?: 'freedos' | 'macos' | 'windows'
   weightG: number
 }
 
@@ -144,6 +145,7 @@ export interface AudioSpecs {
   batteryHoursAncOn?: number
   /** Earbuds plus a full charging case, on the same basis as the maker's headline figure. */
   batteryHoursWithCase?: number
+  /** Bluetooth codecs we could confirm; there may be others. */
   codecs?: string[]
   multipoint?: boolean
   outputWatts?: number
