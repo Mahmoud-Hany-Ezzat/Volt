@@ -1,0 +1,54 @@
+.page {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding: var(--s-5) var(--gutter) 0;
+}
+
+.title {
+  margin-block-end: var(--s-3);
+  font-size: 2.75rem;
+}
+
+.note {
+  max-inline-size: 68ch;
+  margin-block-end: var(--s-3);
+  font-size: var(--text-sm);
+  color: var(--ink-on-wall-muted);
+}
+
+.bands {
+  list-style: none;
+  padding: 0;
+  border: var(--frame) solid var(--enamel);
+}
+
+.bands li + li {
+  border-block-start: var(--frame) solid var(--enamel);
+}
+
+.empty {
+  padding: var(--s-4) var(--s-5);
+  border: var(--frame) solid var(--enamel);
+  background: var(--paper);
+}
+
+.empty h2 {
+  margin-block-end: var(--s-2);
+  font-size: var(--sign-sm);
+}
+
+.empty ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-5);
+  margin-block-start: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.empty a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-weight: 600;
+}

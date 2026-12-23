@@ -1,12 +1,18 @@
 import { createBrowserRouter } from 'react-router'
 import { LocaleRedirect, StoreLayout } from '@/layouts/StoreLayout'
+import { Cart } from '@/pages/Cart'
+import { loadCart } from '@/pages/cartQuery'
 import { Category } from '@/pages/Category'
 import { loadCategory } from '@/pages/categoryQuery'
+import { Compare } from '@/pages/Compare'
+import { loadCompare } from '@/pages/compareQuery'
 import { Home } from '@/pages/Home'
 import { LoadError, PageSkeleton } from '@/pages/PageStates'
 import { Product } from '@/pages/Product'
 import { loadProduct } from '@/pages/productQuery'
 import { NotFound, Stub } from '@/pages/Stub'
+import { Wishlist } from '@/pages/Wishlist'
+import { loadWishlist } from '@/pages/wishlistQuery'
 
 export const router = createBrowserRouter([
   { path: '/', element: <LocaleRedirect /> },
@@ -30,9 +36,27 @@ export const router = createBrowserRouter([
         errorElement: <LoadError />,
         hydrateFallbackElement: <PageSkeleton />,
       },
-      { path: 'compare', element: <Stub /> },
-      { path: 'cart', element: <Stub /> },
-      { path: 'wishlist', element: <Stub /> },
+      {
+        path: 'compare',
+        loader: loadCompare,
+        element: <Compare />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
+      {
+        path: 'cart',
+        loader: loadCart,
+        element: <Cart />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
+      {
+        path: 'wishlist',
+        loader: loadWishlist,
+        element: <Wishlist />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
       { path: 'help', element: <Stub /> },
       { path: '*', element: <NotFound /> },
     ],

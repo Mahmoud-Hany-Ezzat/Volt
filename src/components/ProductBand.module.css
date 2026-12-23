@@ -124,6 +124,29 @@
   gap: var(--s-1);
 }
 
+/* Sits above the band's link, so ticking it doesn't open the product. */
+.compare {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.compare input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--enamel);
+}
+
+.compare:has(:disabled) {
+  color: var(--ink-on-wall-muted);
+  cursor: not-allowed;
+}
+
 /* Sold out: the boards lose their paint, the text stays readable. */
 .soldOut .picture {
   background: var(--wall);

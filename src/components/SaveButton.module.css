@@ -1,0 +1,22 @@
+/* Sits above a product band's link, so saving doesn't open the product. */
+.save {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+}
+
+.save:hover {
+  text-decoration: underline;
+}
+
+.save[aria-pressed='true'] {
+  font-weight: 600;
+}

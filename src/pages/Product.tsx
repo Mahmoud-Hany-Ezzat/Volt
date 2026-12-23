@@ -1,13 +1,16 @@
 import { Link, useLoaderData } from 'react-router'
 import { ChevronLeft, Star } from 'lucide-react'
+import { AddToCart } from '@/components/AddToCart'
 import { ProductBand } from '@/components/ProductBand'
 import { ProductPicture } from '@/components/ProductPicture'
+import { SaveButton } from '@/components/SaveButton'
 import { Stock } from '@/components/Stock'
 import { getRating } from '@/data/catalog'
 import { categories } from '@/data/categories'
 import type { Review } from '@/data/types'
 import { formatPrice, useLocale, useT, useTitle } from '@/i18n/locale'
 import { allSpecs, connections, type SpecRow } from '@/i18n/productSpecs'
+import { compareSearch, MAX_PICKS } from './compareQuery'
 import type { loadProduct } from './productQuery'
 import styles from './Product.module.css'
 
@@ -22,6 +25,10 @@ export function Product() {
   const rating = getRating(product)
   const { priceEgp, stock } = product.offer
   const soldOut = stock === 0
+
+  // Starts with this product and its closest alternatives; the compare page can change them.
+  const picks = [product, ...alternatives].slice(0, MAX_PICKS).map(({ slug }) => slug)
+  const comparePath = `/${locale}/compare?${compareSearch(picks)}`
 
   return (
     <div className={styles.page}>
@@ -56,7 +63,10 @@ export function Product() {
                 <span className="visually-hidden">{t('product.rating', rating)}</span>
               </Link>
             )}
+            <SaveButton product={product} />
           </div>
+
+          <AddToCart product={product} />
 
           <p className={styles.description}>{product.description[locale]}</p>
           <p className={styles.catch}>
@@ -123,6 +133,9 @@ export function Product() {
       {alternatives.length > 0 && (
         <section aria-labelledby="others" className={styles.section}>
           <h2 id="others">{t('product.others')}</h2>
+          <Link to={comparePath} className={styles.compare}>
+            {t('compare.withThis')}
+          </Link>
           <ul className={styles.bands}>
             {alternatives.map((other) => (
               <li key={other.slug}>

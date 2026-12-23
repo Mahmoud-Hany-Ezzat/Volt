@@ -13,4 +13,4 @@ Job: answer "is this the right one, and will it work with what I have?" before t
 
 Structure: one framed sign holds the picture board, name, red price plate, stock, description and the catch. Then the full specs beside what it connects to, demo reviews, and up to three in-stock products of the same type, closest in price first.
 
-Constraints: unknown specs are left out and the page says so; spec sources are linked. Price, stock and reviews are labelled as demo. No cart, wishlist or compare buttons until those pages work. No delivery, warranty or return terms until the owner decides them.
+Constraints: unknown specs are left out and the page says so; spec sources are linked. Price, stock and reviews are labelled as demo. No delivery, warranty or return terms until the owner decides them.

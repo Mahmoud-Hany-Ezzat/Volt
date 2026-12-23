@@ -14,7 +14,7 @@
   block-size: var(--lintel-height);
   display: flex;
   align-items: center;
-  gap: var(--s-5);
+  gap: var(--s-2);
 }
 
 .brand {
@@ -25,7 +25,6 @@
 .utilities {
   display: flex;
   align-items: center;
-  gap: var(--s-1);
 }
 
 .utility {
@@ -36,7 +35,7 @@
   gap: var(--s-2);
   min-block-size: 2.75rem;
   min-inline-size: 2.75rem;
-  padding-inline: var(--s-3);
+  padding-inline: var(--s-2);
   font-size: var(--text-sm);
   color: var(--ink-on-black-muted);
   text-decoration: none;
@@ -57,12 +56,28 @@
   white-space: nowrap;
 }
 
+/* How many products are saved or in the cart. Sits on the icon on phones, after the label on wide screens. */
+.count {
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.125rem;
+  min-inline-size: 1rem;
+  padding-inline: 0.1875rem;
+  background: var(--volt-yellow);
+  color: var(--enamel);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .language {
   display: inline-flex;
   align-items: center;
   min-block-size: 2.75rem;
-  margin-inline-start: var(--s-2);
-  padding-inline: var(--s-4);
+  margin-inline-start: var(--s-1);
+  padding-inline: var(--s-3);
   border: var(--frame-thin) solid var(--volt-yellow);
   color: var(--volt-yellow);
   font-size: var(--text-sm);
@@ -78,6 +93,13 @@
   color: var(--enamel);
 }
 
+/* The smallest phones: narrower icon links so the row fits. */
+@media (max-width: 22.5rem) {
+  .utility {
+    min-inline-size: 2.25rem;
+  }
+}
+
 @media (min-width: 48rem) {
   .utilityLabel {
     position: static;
@@ -87,7 +109,28 @@
     clip-path: none;
   }
 
+  .count {
+    position: static;
+    min-inline-size: 1.25rem;
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+
+  .inner {
+    gap: var(--s-5);
+  }
+
   .utilities {
     gap: var(--s-2);
+  }
+
+  .utility {
+    padding-inline: var(--s-3);
+  }
+
+  .language {
+    margin-inline-start: var(--s-2);
+    padding-inline: var(--s-4);
   }
 }
