@@ -1,5 +1,6 @@
 import { Link, useLoaderData } from 'react-router'
 import { ChevronLeft, Star } from 'lucide-react'
+import { AddToCart } from '@/components/AddToCart'
 import { ProductBand } from '@/components/ProductBand'
 import { ProductPicture } from '@/components/ProductPicture'
 import { Stock } from '@/components/Stock'
@@ -57,6 +58,8 @@ export function Product() {
               </Link>
             )}
           </div>
+
+          <AddToCart product={product} />
 
           <p className={styles.description}>{product.description[locale]}</p>
           <p className={styles.catch}>

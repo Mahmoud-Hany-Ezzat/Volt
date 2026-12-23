@@ -10,7 +10,7 @@ Volt is an electronics store for Egypt that helps people buy the right device, n
 
 ## Planned features
 
-Built so far: the bilingual storefront shell, the ask box, category pages with filters and sorting, and product pages. The rest is in progress.
+Built so far: the bilingual storefront shell, the ask box, category pages with filters and sorting, product pages, and a cart saved in the browser. The rest is in progress.
 
 - **Ask in plain words.** "A laptop for university and light editing, under 35,000 EGP" becomes real filters: category, budget, use.
 - **Answers with evidence.** Every recommendation links to the spec, review or store policy it came from.

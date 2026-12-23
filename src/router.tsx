@@ -1,5 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import { LocaleRedirect, StoreLayout } from '@/layouts/StoreLayout'
+import { Cart } from '@/pages/Cart'
+import { loadCart } from '@/pages/cartQuery'
 import { Category } from '@/pages/Category'
 import { loadCategory } from '@/pages/categoryQuery'
 import { Home } from '@/pages/Home'
@@ -31,7 +33,13 @@ export const router = createBrowserRouter([
         hydrateFallbackElement: <PageSkeleton />,
       },
       { path: 'compare', element: <Stub /> },
-      { path: 'cart', element: <Stub /> },
+      {
+        path: 'cart',
+        loader: loadCart,
+        element: <Cart />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
       { path: 'wishlist', element: <Stub /> },
       { path: 'help', element: <Stub /> },
       { path: '*', element: <NotFound /> },

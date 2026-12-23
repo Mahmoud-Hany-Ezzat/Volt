@@ -57,6 +57,22 @@
   white-space: nowrap;
 }
 
+/* How many items are in the cart. Sits on the bag on phones, after the label on wide screens. */
+.count {
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.125rem;
+  min-inline-size: 1.25rem;
+  padding-inline: 0.25rem;
+  background: var(--volt-yellow);
+  color: var(--enamel);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .language {
   display: inline-flex;
   align-items: center;
@@ -85,6 +101,10 @@
     block-size: auto;
     overflow: visible;
     clip-path: none;
+  }
+
+  .count {
+    position: static;
   }
 
   .utilities {

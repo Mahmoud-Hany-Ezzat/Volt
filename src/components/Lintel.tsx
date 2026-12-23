@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router'
 import { Heart, LifeBuoy, ShoppingBag } from 'lucide-react'
+import { useCart } from '@/data/cart'
 import { useLocale, useT } from '@/i18n/locale'
 import { Logo } from './Logo'
 import styles from './Lintel.module.css'
@@ -8,6 +9,7 @@ import styles from './Lintel.module.css'
 export function Lintel() {
   const locale = useLocale()
   const t = useT()
+  const cartCount = useCart().reduce((sum, { quantity }) => sum + quantity, 0)
   const { pathname, search } = useLocation()
   const otherLocale = locale === 'ar' ? 'en' : 'ar'
   const switchedPath = pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${otherLocale}`) + search
@@ -31,6 +33,7 @@ export function Lintel() {
           <Link to={`/${locale}/cart`} className={styles.utility}>
             <ShoppingBag aria-hidden size={20} strokeWidth={2} />
             <span className={styles.utilityLabel}>{t('nav.cart')}</span>
+            {cartCount > 0 && <span className={styles.count}>{cartCount}</span>}
           </Link>
           <Link
             to={switchedPath}
