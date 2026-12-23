@@ -3,6 +3,7 @@ import { ChevronLeft, Star } from 'lucide-react'
 import { AddToCart } from '@/components/AddToCart'
 import { ProductBand } from '@/components/ProductBand'
 import { ProductPicture } from '@/components/ProductPicture'
+import { SaveButton } from '@/components/SaveButton'
 import { Stock } from '@/components/Stock'
 import { getRating } from '@/data/catalog'
 import { categories } from '@/data/categories'
@@ -62,6 +63,7 @@ export function Product() {
                 <span className="visually-hidden">{t('product.rating', rating)}</span>
               </Link>
             )}
+            <SaveButton product={product} />
           </div>
 
           <AddToCart product={product} />

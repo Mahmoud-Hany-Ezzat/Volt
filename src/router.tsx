@@ -11,6 +11,8 @@ import { LoadError, PageSkeleton } from '@/pages/PageStates'
 import { Product } from '@/pages/Product'
 import { loadProduct } from '@/pages/productQuery'
 import { NotFound, Stub } from '@/pages/Stub'
+import { Wishlist } from '@/pages/Wishlist'
+import { loadWishlist } from '@/pages/wishlistQuery'
 
 export const router = createBrowserRouter([
   { path: '/', element: <LocaleRedirect /> },
@@ -48,7 +50,13 @@ export const router = createBrowserRouter([
         errorElement: <LoadError />,
         hydrateFallbackElement: <PageSkeleton />,
       },
-      { path: 'wishlist', element: <Stub /> },
+      {
+        path: 'wishlist',
+        loader: loadWishlist,
+        element: <Wishlist />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
       { path: 'help', element: <Stub /> },
       { path: '*', element: <NotFound /> },
     ],

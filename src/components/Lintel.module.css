@@ -56,18 +56,18 @@
   white-space: nowrap;
 }
 
-/* How many items are in the cart. Sits on the bag on phones, after the label on wide screens. */
+/* How many products are saved or in the cart. Sits on the icon on phones, after the label on wide screens. */
 .count {
   position: absolute;
   inset-block-start: 0.25rem;
   inset-inline-end: 0.125rem;
-  min-inline-size: 1.25rem;
-  padding-inline: 0.25rem;
+  min-inline-size: 1rem;
+  padding-inline: 0.1875rem;
   background: var(--volt-yellow);
   color: var(--enamel);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  line-height: 1.25rem;
+  line-height: 1rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -111,6 +111,10 @@
 
   .count {
     position: static;
+    min-inline-size: 1.25rem;
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
   }
 
   .inner {

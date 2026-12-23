@@ -5,6 +5,7 @@ import type { Product } from '@/data/types'
 import { keySpecs } from '@/i18n/productSpecs'
 import { formatPrice, useLocale, useT } from '@/i18n/locale'
 import { ProductPicture } from './ProductPicture'
+import { SaveButton } from './SaveButton'
 import { Stock } from './Stock'
 import styles from './ProductBand.module.css'
 
@@ -13,11 +14,14 @@ export function ProductBand({
   product,
   heading: Heading = 'h2',
   compare,
+  onUnsave,
 }: {
   product: Product
   heading?: 'h2' | 'h3'
   /** Adds a checkbox for picking the product to compare. */
   compare?: { checked: boolean; disabled: boolean; onChange: () => void }
+  /** Called after the visitor takes the product out of the wishlist. */
+  onUnsave?: () => void
 }) {
   const locale = useLocale()
   const t = useT()
@@ -73,6 +77,7 @@ export function ProductBand({
             <span className="visually-hidden">{product.name[locale]}</span>
           </label>
         )}
+        <SaveButton product={product} onUnsave={onUnsave} />
       </div>
     </article>
   )
