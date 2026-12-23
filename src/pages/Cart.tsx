@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLoaderData, useRevalidator } from 'react-router'
+import { useState } from 'react'
+import { Link, useLoaderData } from 'react-router'
 import { Minus, Plus, Trash2 } from 'lucide-react'
 import { ProductPicture } from '@/components/ProductPicture'
+import { RemovedNotice } from '@/components/RemovedNotice'
 import { Stock } from '@/components/Stock'
-import { setQuantity, useCart, type CartLine } from '@/data/cart'
+import { setQuantity, useCart } from '@/data/cart'
 import type { Product } from '@/data/types'
 import { formatPrice, useLocale, useT, useTitle } from '@/i18n/locale'
 import type { loadCart } from './cartQuery'
+import { useLoadMissing } from './useLoadMissing'
 import styles from './Cart.module.css'
 
 export function Cart() {
@@ -16,7 +18,10 @@ export function Cart() {
   const t = useT()
   const [removed, setRemoved] = useState<{ product: Product; quantity: number }>()
   useTitle(t('nav.cart'))
-  useLoadMissing(cart, products)
+  useLoadMissing(
+    cart.map(({ slug }) => slug),
+    products,
+  )
 
   const lines = cart.flatMap(({ slug, quantity }) => {
     const product = products.find((candidate) => candidate.slug === slug)
@@ -33,16 +38,14 @@ export function Cart() {
 
       <div role="status">
         {removed && (
-          <p className={styles.removed}>
-            {t('cart.removed', { name: removed.product.name[locale] })}
-            <UndoButton
-              key={removed.product.slug}
-              onClick={() => {
-                setQuantity(removed.product.slug, removed.quantity)
-                setRemoved(undefined)
-              }}
-            />
-          </p>
+          <RemovedNotice
+            key={removed.product.slug}
+            message={t('cart.removed', { name: removed.product.name[locale] })}
+            onUndo={() => {
+              setQuantity(removed.product.slug, removed.quantity)
+              setRemoved(undefined)
+            }}
+          />
         )}
       </div>
 
@@ -138,26 +141,4 @@ function Line({ product, quantity, onRemove }: { product: Product; quantity: num
       </div>
     </article>
   )
-}
-
-/** Takes focus when it appears, because the Remove button that had it is gone. */
-function UndoButton({ onClick }: { onClick: () => void }) {
-  const t = useT()
-  const button = useRef<HTMLButtonElement>(null)
-  useEffect(() => button.current?.focus({ preventScroll: true }), [])
-
-  return (
-    <button ref={button} type="button" onClick={onClick}>
-      {t('cart.undo')}
-    </button>
-  )
-}
-
-/** Loads products added from another tab while this page is open. */
-function useLoadMissing(cart: CartLine[], products: Product[]) {
-  const { revalidate } = useRevalidator()
-  const isMissing = cart.some(({ slug }) => !products.some((product) => product.slug === slug))
-  useEffect(() => {
-    if (isMissing) void revalidate()
-  }, [isMissing, revalidate])
 }
