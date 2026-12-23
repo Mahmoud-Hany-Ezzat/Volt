@@ -1,0 +1,275 @@
+.page {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding: var(--s-5) var(--gutter) 0;
+}
+
+.title {
+  margin-block-end: var(--s-3);
+  font-size: 2.75rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  margin-block-end: var(--s-4);
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  max-inline-size: 100%;
+  font-weight: 600;
+}
+
+.picker select {
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-3);
+  border: var(--frame-thin) solid var(--enamel);
+  border-radius: 0;
+  background: var(--paper);
+  font-weight: 400;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.check input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--enamel);
+}
+
+.verdict,
+.empty {
+  padding: var(--s-4) var(--s-5);
+  border: var(--frame) solid var(--enamel);
+  background: var(--paper);
+}
+
+.verdict {
+  margin-block-end: var(--s-5);
+  background: var(--volt-yellow);
+}
+
+.verdict h2,
+.empty h2 {
+  margin-block-end: var(--s-2);
+  font-size: var(--sign-sm);
+}
+
+.verdict ul {
+  display: grid;
+  gap: var(--s-1);
+  padding-inline-start: var(--s-5);
+}
+
+.empty ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-5);
+  margin-block-start: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.empty a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-weight: 600;
+}
+
+/* On phones each row is its label with the values side by side under it. */
+.table {
+  display: block;
+  border: var(--frame) solid var(--enamel);
+  background: var(--paper);
+}
+
+.table :is(thead, tbody) {
+  display: block;
+}
+
+.table tr {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+
+.table tbody tr {
+  border-block-start: 1px solid var(--enamel);
+}
+
+.corner {
+  display: none;
+}
+
+.product {
+  padding: 0;
+  font-weight: 400;
+  text-align: start;
+}
+
+.product + .product {
+  border-inline-start: var(--frame) solid var(--enamel);
+}
+
+.head {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--s-2);
+  block-size: 100%;
+  padding: 0 var(--s-2) var(--s-2);
+}
+
+.picture {
+  justify-self: stretch;
+  display: grid;
+  justify-content: center;
+  grid-template-columns: minmax(0, 8rem);
+  margin-inline: calc(-1 * var(--s-2));
+  padding: var(--s-2) var(--s-2) calc(var(--s-2) + 6px);
+  border-block-end: var(--frame) solid var(--enamel);
+  background: var(--volt-yellow);
+  box-shadow: inset 0 -6px 0 var(--volt-amber);
+}
+
+.soldOut .picture {
+  background: var(--wall);
+  box-shadow: none;
+}
+
+.name {
+  font-family: var(--font-sign);
+  font-size: var(--text-md);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.name:hover {
+  text-decoration: underline;
+}
+
+.plate {
+  padding: var(--s-1);
+  border: var(--frame-thin) solid var(--enamel);
+  background: var(--sign-red);
+  color: #fff;
+  font-family: var(--font-sign);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.soldOut .plate {
+  background: var(--wall);
+  color: var(--ink-on-wall-muted);
+}
+
+.stock {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+}
+
+.remove:hover {
+  text-decoration: underline;
+}
+
+.label {
+  grid-column: 1 / -1;
+  padding: var(--s-2) var(--s-2) 0;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  text-align: start;
+  color: var(--ink-on-wall-muted);
+}
+
+.table tbody td {
+  padding: var(--s-1) var(--s-2) var(--s-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.6;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+/* Matches the thick rule between the headings, so values line up under them. */
+.table tbody td + td {
+  border-inline-start: var(--frame) solid transparent;
+}
+
+.table bdi {
+  unicode-bidi: plaintext;
+}
+
+.note {
+  max-inline-size: 68ch;
+  margin-block-start: var(--s-3);
+  font-size: var(--text-sm);
+  color: var(--ink-on-wall-muted);
+}
+
+@media (min-width: 48rem) {
+  .table tr {
+    grid-template-columns: 12rem repeat(var(--columns), minmax(0, 1fr));
+  }
+
+  .corner {
+    display: block;
+  }
+
+  .product {
+    border-inline-start: var(--frame) solid var(--enamel);
+  }
+
+  .head {
+    padding: 0 var(--s-4) var(--s-3);
+  }
+
+  .picture {
+    margin-inline: calc(-1 * var(--s-4));
+  }
+
+  .name {
+    font-size: var(--sign-sm);
+  }
+
+  .plate {
+    padding: var(--s-2) var(--s-4);
+    font-size: 1.75rem;
+  }
+
+  .label {
+    grid-column: 1;
+    padding: var(--s-2) var(--s-4);
+  }
+
+  .table tbody td {
+    padding: var(--s-2) var(--s-4);
+    border-inline-start: var(--frame) solid transparent;
+    font-size: inherit;
+  }
+}

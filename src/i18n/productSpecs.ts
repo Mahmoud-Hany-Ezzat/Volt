@@ -23,6 +23,31 @@ export function allSpecs(product: Product, t: Translate): SpecRow[] {
   return known(specRows(product, t))
 }
 
+export interface CompareRow {
+  label: string
+  /** One cell per product. An empty cell means unknown or not applicable. */
+  cells: string[][]
+}
+
+/** Every spec and connection that at least one of the products has, side by side. */
+export function compareSpecs(products: Product[], t: Translate): CompareRow[] {
+  const columns = products.map((product) => {
+    const { worksWith, notCompatibleWith, ports, rows } = connections(product, t)
+    const column = new Map<StringKey, string[]>()
+    // Rows without a value stay in, so the order is the same whichever product comes first.
+    for (const [label, value] of specRows(product, t)) column.set(label, value ? [value] : [])
+    column.set('product.worksWith', worksWith)
+    column.set('product.notCompatible', notCompatibleWith)
+    column.set('product.ports', ports)
+    for (const { label, value } of rows) column.set(label, [value])
+    return column
+  })
+  const labels = [...new Set(columns.flatMap((column) => [...column.keys()]))]
+  return labels
+    .map((label) => ({ label: t(label), cells: columns.map((column) => column.get(label) ?? []) }))
+    .filter(({ cells }) => cells.some((values) => values.length > 0))
+}
+
 /** Drops rows with no value: an unknown spec is left out, never shown as "no". */
 function known(rows: Row[]): SpecRow[] {
   return rows.flatMap(([label, value]) => (value ? [{ label, value }] : []))

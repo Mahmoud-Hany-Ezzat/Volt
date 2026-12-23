@@ -9,7 +9,16 @@ import { Stock } from './Stock'
 import styles from './ProductBand.module.css'
 
 /** One product as a full-width sign band: its picture, what it is, the catch, and the price plate. */
-export function ProductBand({ product, heading: Heading = 'h2' }: { product: Product; heading?: 'h2' | 'h3' }) {
+export function ProductBand({
+  product,
+  heading: Heading = 'h2',
+  compare,
+}: {
+  product: Product
+  heading?: 'h2' | 'h3'
+  /** Adds a checkbox for picking the product to compare. */
+  compare?: { checked: boolean; disabled: boolean; onChange: () => void }
+}) {
   const locale = useLocale()
   const t = useT()
   const rating = getRating(product)
@@ -56,6 +65,13 @@ export function ProductBand({ product, heading: Heading = 'h2' }: { product: Pro
             </span>
             <span className="visually-hidden">{t('product.rating', rating)}</span>
           </p>
+        )}
+        {compare && (
+          <label className={styles.compare}>
+            <input type="checkbox" {...compare} />
+            {t('compare.pick')}
+            <span className="visually-hidden">{product.name[locale]}</span>
+          </label>
         )}
       </div>
     </article>

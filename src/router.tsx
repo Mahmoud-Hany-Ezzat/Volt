@@ -4,6 +4,8 @@ import { Cart } from '@/pages/Cart'
 import { loadCart } from '@/pages/cartQuery'
 import { Category } from '@/pages/Category'
 import { loadCategory } from '@/pages/categoryQuery'
+import { Compare } from '@/pages/Compare'
+import { loadCompare } from '@/pages/compareQuery'
 import { Home } from '@/pages/Home'
 import { LoadError, PageSkeleton } from '@/pages/PageStates'
 import { Product } from '@/pages/Product'
@@ -32,7 +34,13 @@ export const router = createBrowserRouter([
         errorElement: <LoadError />,
         hydrateFallbackElement: <PageSkeleton />,
       },
-      { path: 'compare', element: <Stub /> },
+      {
+        path: 'compare',
+        loader: loadCompare,
+        element: <Compare />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
       {
         path: 'cart',
         loader: loadCart,

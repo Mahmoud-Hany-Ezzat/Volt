@@ -6,11 +6,13 @@ import {
   useSearchParams,
 } from 'react-router'
 import { SlidersHorizontal } from 'lucide-react'
+import { CompareBar } from '@/components/CompareBar'
 import { ProductBand } from '@/components/ProductBand'
 import { categories } from '@/data/categories'
 import { formatPrice, useLocale, useT, useTitle } from '@/i18n/locale'
 import { strings } from '@/i18n/strings'
 import { filterParams, quickSpecs, sorts, type loadCategory } from './categoryQuery'
+import { MAX_PICKS, PICK } from './compareQuery'
 import styles from './Category.module.css'
 
 export function Category() {
@@ -26,6 +28,8 @@ export function Category() {
   const activeCount = [...params.keys()].filter((key) => filterParams.includes(key)).length
 
   useTitle(t(label))
+
+  const picks = params.getAll(PICK)
 
   function clearFilters() {
     setParam((next) => filterParams.forEach((name) => next.delete(name)))
@@ -156,7 +160,13 @@ export function Category() {
             <ul className={styles.bands}>
               {products.map((product) => (
                 <li key={product.slug}>
-                  <ProductBand product={product} />
+                  <ProductBand
+                    product={product}
+                    compare={{
+                      ...toggle(PICK, product.slug),
+                      disabled: picks.length >= MAX_PICKS && !picks.includes(product.slug),
+                    }}
+                  />
                 </li>
               ))}
             </ul>
@@ -169,6 +179,7 @@ export function Category() {
               </button>
             </div>
           )}
+          <CompareBar slugs={picks} onClear={() => setParam((next) => next.delete(PICK))} />
         </section>
       </div>
     </div>

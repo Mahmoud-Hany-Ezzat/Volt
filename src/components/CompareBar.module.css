@@ -1,0 +1,42 @@
+.bar {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-4);
+  padding: var(--s-2) var(--s-4);
+  background: var(--enamel);
+  color: var(--ink-on-black);
+}
+
+.bar p {
+  margin-inline-end: auto;
+}
+
+.clear {
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-5);
+  background: var(--volt-yellow);
+  color: var(--ink-on-yellow);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.go:hover {
+  background: var(--volt-amber);
+}
