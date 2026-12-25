@@ -11,7 +11,7 @@ export type Feature = '4k' | 'anc' | 'bluetooth' | 'light' | 'water' | 'wireless
 export type Measure = 'inches' | 'ram' | 'storage' | 'hz' | 'watts' | 'mah' | 'mp' | 'kg'
 
 /** One thing the shopper asked for. The id goes in the URL when they remove it. */
-export type Need = { id: string } & (
+export type Need = { id: string; /** Read from a device name or "screen", not stated: "iPhone" implies a phone. */ implied?: true } & (
   | { type: 'category'; categories: CategorySlug[] }
   | { type: 'kind'; kinds: ProductKind[] }
   | { type: 'brand'; brands: string[] }
@@ -48,7 +48,7 @@ const OVER_BUDGET = 1.15
 export async function search(query: string, removed: string[] = []): Promise<SearchResult> {
   const products = await listProducts()
   const keywords = new Map(products.map((product) => [product, keywordsOf(product)]))
-  const { needs: all, ignored } = readQuery(query, new Set([...keywords.values()].flatMap((words) => [...words])))
+  const { needs: all, ignored } = readQuery(query, everyKeyword(products))
   const needs = all.filter(({ id }) => !removed.includes(id))
   if (needs.length === 0) return { needs, matches: [], close: [], ignored }
 
@@ -74,6 +74,11 @@ export async function search(query: string, removed: string[] = []): Promise<Sea
     close.push(...cheapest.slice(0, 1))
   }
   return { needs, matches, close, ignored }
+}
+
+/** Every word the catalogue knows, which tells a product name from a word we can't use. */
+export function everyKeyword(products: Product[]): Set<string> {
+  return new Set(products.flatMap((product) => [...keywordsOf(product)]))
 }
 
 /** In stock first, then the best rated, then the cheaper. Never by margin. */
@@ -187,7 +192,7 @@ function measureOf({ category, specs }: Product, measure: Measure): number | und
 /** "Not more than" is a limit, so it is turned around before anything else reads it. */
 const NO = "(?<![\\p{L}\\p{N}])(?:no|not|(?:does|do)(?:n't| not) cost|مش|مايكونش|مايزيدش) "
 
-function normalize(text: string): string {
+export function normalize(text: string): string {
   return text
     .toLowerCase()
     .normalize('NFKC')
@@ -211,7 +216,7 @@ const END = '(?![\\p{L}\\p{N}])'
 /** Arabic joins "and", "the", "for" and "with" to the start of a word. */
 const JOINED = '(?:و|ف)?(?:ال|لل|بال|ب|ل)?'
 
-const words = (list: string) => new RegExp(`${START}${JOINED}(?:${list})${END}`, 'gu')
+export const words = (list: string) => new RegExp(`${START}${JOINED}(?:${list})${END}`, 'gu')
 
 const categoryWords: [CategorySlug, RegExp][] = [
   ['phones', words('(?:mobile |cell |smart ?)?phones?|mobiles?|موبايل(?:ات)?|تليفون(?:ات)?|تلفون(?:ات)?|هاتف|هواتف')],
@@ -301,7 +306,7 @@ const useWords: [UseCase, RegExp][] = [
   ['photography', words('cameras?|photos?|photography|pictures?|selfies?|كامير\\p{L}*|تصوير|صور')],
   ['travel', words('travel(?:l?ing)?|trips?|سفر')],
   ['university', words('university|uni|college|students?|study(?:ing)?|school|جامعه|كليه|دراسه|مذاكره|طالب(?:ه)?|مدرسه')],
-  ['work', words('work|office|business|شغل|مكتب')],
+  ['work', words('work(?! with)|office|business|شغل|مكتب')],
   ['calls', words('calls?|meetings?|مكالمات|اجتماعات')],
   ['everyday', words('everyday(?: use)?|daily(?: use)?|(?:استخدام |استعمال )?(?:ال)?يومي')],
 ]
@@ -451,7 +456,8 @@ export function readQuery(query: string, known: Set<string>): { needs: Need[]; i
 
   const platforms = new Map<Platform, { category: CategorySlug } | { kind: ProductKind }>()
   for (const [platform, thing, pattern] of deviceWords) take(pattern, () => void platforms.set(platform, thing))
-  if (kinds.size === 0 && categories.size === 0) {
+  const isImplied = kinds.size === 0 && categories.size === 0
+  if (isImplied) {
     for (const thing of platforms.values()) {
       if ('kind' in thing) kinds.add(thing.kind)
       else categories.add(thing.category)
@@ -465,12 +471,13 @@ export function readQuery(query: string, known: Set<string>): { needs: Need[]; i
     else if (!needs.has('inches') && !needs.has('hz')) ignored.push(screenWord)
   }
 
+  const implied = isImplied ? { implied: true as const } : {}
   if (kinds.size > 0) {
-    add('kind', { type: 'kind', kinds: [...kinds] })
+    add('kind', { type: 'kind', kinds: [...kinds], ...implied })
     // "Laptop charger": the charger is the product, and we can't check it against "laptop".
     ignored.push(...categoryNames)
   } else if (categories.size > 0) {
-    add('category', { type: 'category', categories: [...categories] })
+    add('category', { type: 'category', categories: [...categories], ...implied })
   }
 
   const brands = new Set<string>()
