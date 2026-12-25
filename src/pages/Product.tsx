@@ -1,5 +1,6 @@
 import { Link, useLoaderData } from 'react-router'
-import { ChevronLeft, Star } from 'lucide-react'
+import { ChevronLeft, MessageCircleQuestionMark, Star } from 'lucide-react'
+import { useAdvisor } from '@/components/advisorContext'
 import { AddToCart } from '@/components/AddToCart'
 import { ProductBand } from '@/components/ProductBand'
 import { ProductPicture } from '@/components/ProductPicture'
@@ -18,6 +19,7 @@ export function Product() {
   const { product, alternatives } = useLoaderData<typeof loadProduct>()
   const locale = useLocale()
   const t = useT()
+  const advisor = useAdvisor()
   useTitle(product.name[locale])
 
   const categoryPath = `/${locale}/c/${product.category}`
@@ -67,6 +69,10 @@ export function Product() {
           </div>
 
           <AddToCart product={product} />
+          <button type="button" className={styles.ask} onClick={advisor.open}>
+            <MessageCircleQuestionMark aria-hidden size={20} />
+            {t('advisor.askAbout')}
+          </button>
 
           <p className={styles.description}>{product.description[locale]}</p>
           <p className={styles.catch}>

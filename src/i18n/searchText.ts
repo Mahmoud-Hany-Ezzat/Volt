@@ -71,15 +71,18 @@ const evidence: Partial<Record<UseCase, StringKey[]>> = {
   'video-editing': ['spec.ram', 'spec.readSpeed'],
 }
 
+/** A use with the spec behind it: "Photography (Camera: 50MP)". */
+export function evidenceFor(product: Product, useCase: UseCase, t: Translate): string {
+  const specs = new Map(allSpecs(product, t).map(({ label, value }) => [label, value]))
+  const label = evidence[useCase]?.find((key) => specs.has(key))
+  const use = t(`use.${useCase}`)
+  return label ? `${use} (${t(label)}: ${specs.get(label)})` : use
+}
+
 /** Why the product fits, from catalogue facts only. Needs the band already answers, such as the brand, are left out. */
 export function reasons(product: Product, needs: Need[], t: Translate, locale: Locale): string[] {
-  const specs = new Map(allSpecs(product, t).map(({ label, value }) => [label, value]))
   return needs.flatMap((need) => {
-    if (need.type === 'use') {
-      const label = evidence[need.useCase]?.find((key) => specs.has(key))
-      const use = t(`use.${need.useCase}`)
-      return label ? `${use} (${t(label)}: ${specs.get(label)})` : use
-    }
+    if (need.type === 'use') return evidenceFor(product, need.useCase, t)
     if (need.type === 'price' && need.max !== undefined && need.max > product.offer.priceEgp) {
       return t('search.underBudget', { amount: formatPrice(need.max - product.offer.priceEgp, locale) })
     }

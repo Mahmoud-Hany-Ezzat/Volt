@@ -35,7 +35,9 @@
   gap: var(--s-2);
   min-block-size: 2.75rem;
   min-inline-size: 2.75rem;
-  padding-inline: var(--s-2);
+  padding: 0 var(--s-2);
+  border: 0;
+  background: none;
   font-size: var(--text-sm);
   color: var(--ink-on-black-muted);
   text-decoration: none;
@@ -44,6 +46,11 @@
 
 .utility:hover {
   color: var(--volt-yellow);
+}
+
+/* Phones have room for four icons; the footer links to help there too. */
+.wideOnly {
+  display: none;
 }
 
 /* On phones the labels stay readable to screen readers, hidden visually. */
@@ -110,6 +117,10 @@
 }
 
 @media (min-width: 48rem) {
+  .wideOnly {
+    display: inline-flex;
+  }
+
   .utilityLabel {
     position: static;
     inline-size: auto;

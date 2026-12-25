@@ -11,6 +11,7 @@
   padding: var(--s-6) var(--gutter);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--s-3) var(--s-6);
   font-size: var(--text-sm);
@@ -18,6 +19,13 @@
 
 .demo {
   max-inline-size: 60ch;
+}
+
+.help {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--ink-on-black);
 }
 
 .mark {

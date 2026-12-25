@@ -53,6 +53,7 @@
   --page-max: 90rem;
   --gutter: clamp(1rem, 0.4rem + 2.4vw, 2.5rem);
   --lintel-height: 3.5rem;
+  --advisor-width: 26rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

@@ -1,0 +1,205 @@
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--wall);
+  color: var(--ink-on-wall);
+}
+
+.panel[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.panel:focus-visible {
+  outline: none;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: var(--s-2) var(--s-4) calc(var(--s-3) + 6px);
+  border-block-end: var(--frame) solid var(--enamel);
+  background: var(--volt-yellow);
+  box-shadow: inset 0 -6px 0 var(--volt-amber);
+  color: var(--ink-on-yellow);
+}
+
+.board h2 {
+  font-size: var(--sign-sm);
+}
+
+.board p {
+  grid-column: 1 / -1;
+  font-size: var(--text-xs);
+}
+
+.close {
+  display: grid;
+  place-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-inline-end: calc(-1 * var(--s-2));
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.close:focus-visible {
+  outline-offset: -3px;
+}
+
+/* The conversation scrolls; the board and the question field stay put. */
+.talk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--text-sm);
+}
+
+.talk > * {
+  flex: none;
+}
+
+.viewing {
+  padding-block-end: var(--s-3);
+  border-block-end: var(--frame-thin) solid var(--enamel);
+}
+
+.viewing strong {
+  font-weight: 600;
+}
+
+.exchanges {
+  display: grid;
+  gap: var(--s-5);
+  padding: 0;
+  list-style: none;
+}
+
+.exchanges:empty {
+  display: none;
+}
+
+.exchanges > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+  scroll-margin-block-start: var(--s-4);
+}
+
+.question {
+  justify-self: end;
+  max-inline-size: 90%;
+  padding: var(--s-2) var(--s-3);
+  border: var(--frame-thin) solid var(--enamel);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+/* Answers hang as black sign strips. */
+.answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--enamel);
+  color: var(--ink-on-black);
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.suggestions button {
+  min-block-size: 2.75rem;
+  padding: var(--s-1) var(--s-3);
+  border: var(--frame-thin) solid var(--enamel);
+  background: transparent;
+  text-align: start;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.suggestions button:hover {
+  background: var(--enamel);
+  color: var(--volt-yellow);
+}
+
+.clear {
+  align-self: start;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem;
+  border-block-start: var(--frame) solid var(--enamel);
+  background: var(--paper);
+}
+
+.form input {
+  min-inline-size: 0;
+  min-block-size: 3.5rem;
+  padding-inline: var(--s-4);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.form input::placeholder {
+  color: var(--ink-on-wall-muted);
+  opacity: 1;
+}
+
+.form input:focus-visible {
+  outline-offset: -4px;
+}
+
+.form button {
+  display: grid;
+  place-content: center;
+  padding: 0;
+  border: 0;
+  background: var(--enamel);
+  color: var(--volt-yellow);
+}
+
+.form button:focus-visible {
+  outline-color: var(--volt-yellow);
+  outline-offset: -6px;
+}
+
+.form button svg:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 48rem) {
+  .panel {
+    inset-inline-start: auto;
+    inline-size: var(--advisor-width);
+    border-inline-start: var(--frame-heavy) solid var(--enamel);
+  }
+}

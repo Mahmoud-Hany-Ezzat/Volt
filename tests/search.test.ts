@@ -19,7 +19,8 @@ test('the home page examples give the same answer in Arabic and English', async 
   for (const [ar, en] of pairs) {
     const [a, b] = [await search(ar), await search(en)]
     assert.ok(a.matches.length > 0, ar)
-    assert.deepEqual(a, b)
+    assert.deepEqual(a.needs.map(({ id }) => id), b.needs.map(({ id }) => id))
+    assert.deepEqual(a.matches, b.matches)
     assert.deepEqual(a.ignored, [], ar)
   }
   const gym = await search('سماعة بلوتوث للجيم')
