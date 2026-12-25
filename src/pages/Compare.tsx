@@ -5,6 +5,7 @@ import { ProductPicture } from '@/components/ProductPicture'
 import { Stock } from '@/components/Stock'
 import { getRating } from '@/data/catalog'
 import { categories } from '@/data/categories'
+import { compareVerdict } from '@/data/verdict'
 import type { Product } from '@/data/types'
 import { formatPrice, useLocale, useT, useTitle } from '@/i18n/locale'
 import { compareSpecs } from '@/i18n/productSpecs'
@@ -145,22 +146,13 @@ export function Compare() {
   )
 }
 
-/** What the data itself says about the ones in stock: the cheapest, and the uses only one of them suits. */
 function Verdict({ products }: { products: Product[] }) {
   const locale = useLocale()
   const t = useT()
 
-  const available = products.filter(({ offer }) => offer.stock > 0)
-  const [cheapest, next] = [...available].sort((a, b) => a.offer.priceEgp - b.offer.priceEgp)
-  if (!cheapest || !next) return null
-  const saving = next.offer.priceEgp - cheapest.offer.priceEgp
-
-  const picks = available.flatMap((product) => {
-    const others = available.filter((other) => other !== product)
-    const uses = product.useCases.filter((useCase) => !others.some((other) => other.useCases.includes(useCase)))
-    return uses.length > 0 ? [{ product, uses }] : []
-  })
-  if (saving === 0 && picks.length === 0) return null
+  const verdict = compareVerdict(products)
+  if (!verdict) return null
+  const { cheapest, saving, picks } = verdict
 
   return (
     <section className={styles.verdict} aria-labelledby="verdict">
