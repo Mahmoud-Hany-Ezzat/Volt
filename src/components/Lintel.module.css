@@ -93,10 +93,19 @@
   color: var(--enamel);
 }
 
-/* The smallest phones: narrower icon links so the row fits. */
-@media (max-width: 22.5rem) {
+/* Most phones: narrower icon links so the row fits, in Arabic too, where the language button is wider. */
+@media (max-width: 25rem) {
+  .inner {
+    gap: 0;
+  }
+
   .utility {
-    min-inline-size: 2.25rem;
+    min-inline-size: 2rem;
+    padding-inline: 0;
+  }
+
+  .language {
+    padding-inline: var(--s-2);
   }
 }
 

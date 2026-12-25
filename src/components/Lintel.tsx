@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router'
-import { Heart, LifeBuoy, ShoppingBag } from 'lucide-react'
+import { Heart, LifeBuoy, Search, ShoppingBag } from 'lucide-react'
 import { useCart } from '@/data/cart'
 import { useWishlist } from '@/data/wishlist'
 import { useLocale, useT } from '@/i18n/locale'
@@ -24,6 +24,10 @@ export function Lintel() {
         </Link>
 
         <nav className={styles.utilities} aria-label={locale === 'ar' ? 'روابط سريعة' : 'Quick links'}>
+          <Link to={`/${locale}/search`} className={styles.utility}>
+            <Search aria-hidden size={20} strokeWidth={2} />
+            <span className={styles.utilityLabel}>{t('nav.search')}</span>
+          </Link>
           <Link to={`/${locale}/help`} className={styles.utility}>
             <LifeBuoy aria-hidden size={20} strokeWidth={2} />
             <span className={styles.utilityLabel}>{t('nav.help')}</span>
