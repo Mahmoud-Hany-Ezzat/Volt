@@ -7,3 +7,10 @@
 .main {
   flex: 1;
 }
+
+/* On wide screens the page makes room for the advisor. On smaller ones the panel covers part of it. */
+@media (min-width: 90rem) {
+  .beside {
+    padding-inline-end: var(--advisor-width);
+  }
+}

@@ -63,6 +63,26 @@
   white-space: nowrap;
 }
 
+.ask {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 2.75rem;
+  padding: 0 var(--s-4);
+  border: var(--frame-thin) solid var(--enamel);
+  background: transparent;
+  font-weight: 600;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.ask:hover {
+  background: var(--enamel);
+  color: var(--volt-yellow);
+}
+
 .soldOut .picture {
   background: var(--wall);
   box-shadow: none;

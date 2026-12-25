@@ -1,8 +1,9 @@
 import { Link, useLocation } from 'react-router'
-import { Heart, LifeBuoy, Search, ShoppingBag } from 'lucide-react'
+import { Heart, LifeBuoy, MessageCircleQuestionMark, Search, ShoppingBag } from 'lucide-react'
 import { useCart } from '@/data/cart'
 import { useWishlist } from '@/data/wishlist'
 import { useLocale, useT } from '@/i18n/locale'
+import { useAdvisor } from './advisorContext'
 import { Logo } from './Logo'
 import styles from './Lintel.module.css'
 
@@ -13,6 +14,7 @@ export function Lintel() {
   const cartCount = useCart().reduce((sum, { quantity }) => sum + quantity, 0)
   const savedCount = useWishlist().length
   const { pathname, search } = useLocation()
+  const advisor = useAdvisor()
   const otherLocale = locale === 'ar' ? 'en' : 'ar'
   const switchedPath = pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${otherLocale}`) + search
 
@@ -28,7 +30,11 @@ export function Lintel() {
             <Search aria-hidden size={20} strokeWidth={2} />
             <span className={styles.utilityLabel}>{t('nav.search')}</span>
           </Link>
-          <Link to={`/${locale}/help`} className={styles.utility}>
+          <button type="button" className={styles.utility} aria-expanded={advisor.isOpen} onClick={advisor.toggle}>
+            <MessageCircleQuestionMark aria-hidden size={20} strokeWidth={2} />
+            <span className={styles.utilityLabel}>{t('nav.advisor')}</span>
+          </button>
+          <Link to={`/${locale}/help`} className={`${styles.utility} ${styles.wideOnly}`}>
             <LifeBuoy aria-hidden size={20} strokeWidth={2} />
             <span className={styles.utilityLabel}>{t('nav.help')}</span>
           </Link>

@@ -1,3 +1,4 @@
+import type { SpecTopic } from '@/data/advisor'
 import { getKind } from '@/data/catalog'
 import type { Port, PortType, Product, Resolution, WirelessStandard } from '@/data/types'
 import type { Translate } from './locale'
@@ -51,6 +52,31 @@ export function compareSpecs(products: Product[], t: Translate): CompareRow[] {
 /** Drops rows with no value: an unknown spec is left out, never shown as "no". */
 function known(rows: Row[]): SpecRow[] {
   return rows.flatMap(([label, value]) => (value ? [{ label, value }] : []))
+}
+
+/** Which of the product page's lists answer a question about a topic. */
+const topicLabels: Record<SpecTopic, StringKey[]> = {
+  battery: ['spec.battery', 'spec.batteryAnc', 'spec.batteryCase', 'spec.capacity'],
+  camera: ['spec.camera', 'spec.frontCamera'],
+  charging: ['spec.power', 'spec.charging', 'spec.wirelessCharging'],
+  memory: ['spec.ram', 'spec.ramUpgradable'],
+  network: ['spec.network'],
+  ports: ['product.ports'],
+  processor: ['spec.cpu', 'spec.gpu', 'spec.gpuMemory'],
+  screen: ['spec.screen', 'spec.panel', 'spec.resolution', 'spec.refresh', 'spec.vrr'],
+  sound: ['spec.anc', 'spec.codecs', 'spec.soundPower'],
+  storage: ['spec.storage', 'spec.memoryCard'],
+  weight: ['spec.weight', 'spec.weightNoStand', 'spec.weightBud'],
+}
+
+/** The specs about one topic, and the section of the product page that lists them. */
+export function topicSpecs(product: Product, topic: SpecTopic, t: Translate) {
+  const { ports, rows } = connections(product, t)
+  const connected = [...rows, ...ports.map((value): SpecRow => ({ label: 'product.ports', value }))]
+  const isAbout = ({ label }: SpecRow) => topicLabels[topic].includes(label)
+  const specs = allSpecs(product, t).filter(isAbout)
+  const links = connected.filter(isAbout)
+  return { rows: [...specs, ...links], section: specs.length > 0 ? ('specs' as const) : ('connections' as const) }
 }
 
 function specRows(product: Product, t: Translate): Row[] {
