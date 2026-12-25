@@ -1,4 +1,4 @@
-.stub {
+.page {
   max-inline-size: var(--page-max);
   margin: var(--s-8) auto 0;
   padding-inline: var(--gutter);

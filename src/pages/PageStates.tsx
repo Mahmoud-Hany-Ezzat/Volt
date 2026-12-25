@@ -1,6 +1,6 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router'
 import { useT } from '@/i18n/locale'
-import { NotFound } from './Stub'
+import { NotFound } from './NotFound'
 import styles from './Category.module.css'
 
 /** Shown while the first page of a visit loads its products. */

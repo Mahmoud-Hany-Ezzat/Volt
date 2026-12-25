@@ -21,7 +21,24 @@ export function AdvisorAnswer({ answer, onFollow }: { answer: Answer; onFollow: 
 
   switch (answer.type) {
     case 'policy':
-      return <p>{t('advisor.policy')}</p>
+      return (
+        <>
+          {answer.topics.map((topic) => (
+            <div key={topic} className={styles.fact}>
+              <p>
+                <strong>{t(`help.${topic}`)}:</strong> {t(`policy.${topic}`)}
+              </p>
+              <p className={styles.source}>
+                {t('advisor.source')}{' '}
+                <Link to={`/${locale}/help#${topic}`} onClick={onFollow}>
+                  {t('advisor.sourceHelp')}
+                </Link>
+              </p>
+            </div>
+          ))}
+          <p className={styles.quiet}>{t('policy.notOpen')}</p>
+        </>
+      )
     case 'unknown':
       return <p>{t('advisor.unknown')}</p>
 

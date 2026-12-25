@@ -4,6 +4,7 @@
  * retrieval and tool calling, and keep the answer types, which hold facts instead of finished text.
  */
 import { getAlternatives, getKind, getProducts, listProducts } from './catalog.ts'
+import { policyTopics, type PolicyTopic } from './policy.ts'
 import { everyKeyword, meets, normalize, readQuery, search, words, type Need, type SearchResult } from './search.ts'
 import type { Product } from './types.ts'
 import { compareVerdict, type Verdict } from './verdict.ts'
@@ -34,8 +35,8 @@ export type Answer =
   /** `sameType` is false when only a different type is left to offer, such as earbuds for headphones. */
   | { type: 'others'; product: Product; cheaper: boolean; sameType: boolean; others: Product[] }
   | { type: 'compare'; products: Product[]; verdict: Verdict | undefined }
-  /** Delivery, payment, warranty and returns: nothing is decided, so nothing is promised. */
-  | { type: 'policy' }
+  /** Answered with the same text as the help page. */
+  | { type: 'policy'; topics: PolicyTopic[] }
   | { type: 'unknown' }
 
 export interface AdvisorContext {
@@ -45,9 +46,13 @@ export interface AdvisorContext {
   last?: Answer
 }
 
-const policyWords = words(
-  'deliver(?:y|ed)?|shipping|warrant(?:y|ies)|guarantee|returns?|refunds?|exchange|installments?|instalments?|pay(?:ment)?|cash on delivery|توصيل|شحن مجاني|مصاريف الشحن|ضمان|استرجاع|ارجعه|استبدال|تقسيط|قسط|دفع|ادفع|كاش',
-)
+const policyWords: Record<PolicyTopic, RegExp> = {
+  // "Cash on delivery" is about paying.
+  delivery: words('(?<!on )deliver(?:y|ed)?|shipping|توصيل|شحن مجاني|مصاريف الشحن'),
+  payment: words('installments?|instalments?|pay(?:ment)?|cash|تقسيط|قسط|دفع|ادفع|كاش'),
+  returns: words('returns?|refunds?|exchange|استرجاع|ارجعه|ارجعها|استبدال'),
+  warranty: words('warrant(?:y|ies)|guarantee|ضمان'),
+}
 const compareWords = words(
   "compare|comparison|vs|versus|differences?|which(?: one)?|better|than|between them|قارن|مقارنه|فرق|انهي|احسن|افضل|ولا|اختار",
 )
@@ -88,7 +93,8 @@ export async function askAdvisor(question: string, { onScreen, last }: AdvisorCo
   const known = everyKeyword(products)
   const { needs } = readQuery(question, known)
 
-  if (says(policyWords)) return { type: 'policy' }
+  const policies = policyTopics.filter((topic) => says(policyWords[topic]))
+  if (policies.length > 0) return { type: 'policy', topics: policies }
 
   const viewed = await getProducts(onScreen)
   const discussed = last && 'product' in last ? last.product : undefined

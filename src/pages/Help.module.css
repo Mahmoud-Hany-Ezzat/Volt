@@ -1,0 +1,111 @@
+.page {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding: var(--s-5) var(--gutter) 0;
+}
+
+/* The board: the page's name and the questions people come with. */
+.board {
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + 8px);
+  border: var(--frame-heavy) solid var(--enamel);
+  background: var(--volt-yellow);
+  box-shadow: inset 0 -8px 0 var(--volt-amber);
+  color: var(--ink-on-yellow);
+}
+
+.board h1 {
+  font-size: 2.75rem;
+}
+
+.board ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-5);
+  margin-block-start: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.board a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-weight: 600;
+}
+
+.group {
+  margin-block-start: var(--s-6);
+}
+
+.group h2 {
+  font-size: var(--sign-md);
+}
+
+.group :is(h2, h3) {
+  scroll-margin-block-start: calc(var(--lintel-height) + var(--s-4));
+}
+
+.note {
+  max-inline-size: 68ch;
+  color: var(--ink-on-wall-muted);
+}
+
+/* One frame, one strip per topic, like the boards on a shop wall. */
+.topics {
+  margin-block-start: var(--s-3);
+  border: var(--frame) solid var(--enamel);
+  background: var(--paper);
+}
+
+.topics > section {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  padding: var(--s-4);
+}
+
+.topics > section + section {
+  border-block-start: var(--frame-thin) solid var(--enamel);
+}
+
+.topics h3 {
+  font-size: var(--sign-sm);
+}
+
+.topics p {
+  max-inline-size: 68ch;
+}
+
+/* The topic a link pointed at. */
+.topics > .asked {
+  background: var(--volt-yellow);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 48rem) {
+  .board {
+    padding: var(--s-5) var(--s-5) calc(var(--s-5) + 8px);
+  }
+
+  .topics > section {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--s-2) var(--s-5);
+    padding: var(--s-5);
+  }
+
+  .topics > section > :not(h3) {
+    grid-column: 2;
+  }
+}
