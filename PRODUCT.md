@@ -41,7 +41,13 @@ Constraints:
 - No API keys in the browser; all AI calls go through the backend.
 - Frontend phase uses dummy data structured for AI (specs, compatibility fields, reviews, stock).
 
-Undecided: payment methods, delivery coverage and fees, warranty and return terms, and the default language (the code currently opens in Arabic unless the browser is set to English).
+Decided on 2026-12-25, for when ordering opens:
+- Delivery to every governorate, with a fee by area shown before payment.
+- Payment by cash on delivery, bank card online, mobile wallet or InstaPay.
+- Returns within 14 days of receiving the product. Check this against Egypt's consumer protection law before launch.
+- Warranty from the brand's official agent in Egypt, with a length that depends on the product.
+
+Undecided: delivery times and fee amounts, instalments, return conditions and steps, warranty length per product, and the default language (the code currently opens in Arabic unless the browser is set to English).
 
 ## Brand Commitments
 
