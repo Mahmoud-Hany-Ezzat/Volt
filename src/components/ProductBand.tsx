@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Star } from 'lucide-react'
 import { getRating } from '@/data/catalog'
@@ -13,11 +14,17 @@ import styles from './ProductBand.module.css'
 export function ProductBand({
   product,
   heading: Heading = 'h2',
+  rank,
+  note,
   compare,
   onUnsave,
 }: {
   product: Product
   heading?: 'h2' | 'h3'
+  /** The product's place in a ranked list, painted on its board. */
+  rank?: number
+  /** A line above the description, such as why the product fits a search. */
+  note?: ReactNode
   /** Adds a checkbox for picking the product to compare. */
   compare?: { checked: boolean; disabled: boolean; onChange: () => void }
   /** Called after the visitor takes the product out of the wishlist. */
@@ -32,6 +39,11 @@ export function ProductBand({
   return (
     <article className={soldOut ? `${styles.band} ${styles.soldOut}` : styles.band}>
       <div className={styles.picture}>
+        {rank !== undefined && (
+          <span className={styles.rank} aria-hidden>
+            {rank}
+          </span>
+        )}
         <ProductPicture product={product} />
       </div>
       <Heading className={styles.name}>
@@ -40,6 +52,7 @@ export function ProductBand({
         </Link>
       </Heading>
       <div className={styles.about}>
+        {note}
         <p className={styles.description}>{product.description[locale]}</p>
         <dl className={styles.specs}>
           {keySpecs(product, t).map(({ label, value }) => (

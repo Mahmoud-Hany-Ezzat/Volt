@@ -10,6 +10,8 @@ import { Home } from '@/pages/Home'
 import { LoadError, PageSkeleton } from '@/pages/PageStates'
 import { Product } from '@/pages/Product'
 import { loadProduct } from '@/pages/productQuery'
+import { Search } from '@/pages/Search'
+import { loadSearch } from '@/pages/searchQuery'
 import { NotFound, Stub } from '@/pages/Stub'
 import { Wishlist } from '@/pages/Wishlist'
 import { loadWishlist } from '@/pages/wishlistQuery'
@@ -21,7 +23,13 @@ export const router = createBrowserRouter([
     element: <StoreLayout />,
     children: [
       { index: true, element: <Home /> },
-      { path: 'search', element: <Stub /> },
+      {
+        path: 'search',
+        loader: loadSearch,
+        element: <Search />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
       {
         path: 'c/:category',
         loader: loadCategory,

@@ -167,7 +167,7 @@ const portNames: Record<Exclude<PortType, 'audio-3.5mm'>, string> = {
   'usb-c': 'USB-C',
 }
 
-const platformNames = {
+export const platformNames = {
   android: 'Android',
   chromeos: 'ChromeOS',
   ios: 'iPhone',
@@ -233,7 +233,7 @@ function resolution({ width, height }: Resolution): string {
   return width === 3840 && height === 2160 ? ltr(`4K (${pixels})`) : pixels
 }
 
-function formatters(t: Translate) {
+export function formatters(t: Translate) {
   const unit = (key: StringKey, n: number | undefined) =>
     n === undefined ? undefined : t(key, { n: number.format(n) })
   return {
