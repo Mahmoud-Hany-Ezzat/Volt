@@ -6,13 +6,14 @@ import { Category } from '@/pages/Category'
 import { loadCategory } from '@/pages/categoryQuery'
 import { Compare } from '@/pages/Compare'
 import { loadCompare } from '@/pages/compareQuery'
+import { Help } from '@/pages/Help'
 import { Home } from '@/pages/Home'
 import { LoadError, PageSkeleton } from '@/pages/PageStates'
 import { Product } from '@/pages/Product'
 import { loadProduct } from '@/pages/productQuery'
 import { Search } from '@/pages/Search'
 import { loadSearch } from '@/pages/searchQuery'
-import { NotFound, Stub } from '@/pages/Stub'
+import { NotFound } from '@/pages/NotFound'
 import { Wishlist } from '@/pages/Wishlist'
 import { loadWishlist } from '@/pages/wishlistQuery'
 
@@ -65,7 +66,7 @@ export const router = createBrowserRouter([
         errorElement: <LoadError />,
         hydrateFallbackElement: <PageSkeleton />,
       },
-      { path: 'help', element: <Stub /> },
+      { path: 'help', element: <Help /> },
       { path: '*', element: <NotFound /> },
     ],
   },

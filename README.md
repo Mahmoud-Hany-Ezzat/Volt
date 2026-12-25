@@ -10,11 +10,11 @@ Volt is an electronics store for Egypt that helps people buy the right device, n
 
 ## Planned features
 
-Built so far: the bilingual storefront shell, the ask box, category pages with filters and sorting, product pages, a compare page, a cart and wishlist saved in the browser, a search page that reads plain-language requests in Arabic and English, and an advisor panel with mocked answers. The rest is in progress.
+Built so far: the bilingual storefront shell, the ask box, category pages with filters and sorting, product pages, a compare page, a cart and wishlist saved in the browser, a search page that reads plain-language requests in Arabic and English, an advisor panel with mocked answers, and a help page with the store's delivery, payment, return and warranty terms. Checkout, accounts and the backend are not built yet.
 
 Search works from word lists for now, not AI. It picks out the product type, budget, use, brand and specs, shows them as chips you can remove, and lists the words it couldn't use. The backend will replace this matching (`src/data/search.ts`).
 
-The advisor uses the same word lists (`src/data/advisor.ts`). It answers from the catalogue about the product on screen or any product named, links each fact to the product page, and says when the data has no answer. The panel is labelled as a demo without AI.
+The advisor uses the same word lists (`src/data/advisor.ts`). It answers from the catalogue about the product on screen or any product named, links each fact to the product page, answers questions about delivery, payment, returns and warranty with the help page's text, and says when the data has no answer. The panel is labelled as a demo without AI.
 
 - **Ask in plain words.** "A laptop for university and light editing, under 35,000 EGP" becomes real filters: category, budget, use.
 - **Answers with evidence.** Every recommendation links to the spec, review or store policy it came from.

@@ -46,9 +46,16 @@ test('a product can be named from any page', async () => {
   ])
 })
 
-test('delivery, warranty, returns and payment get no promises', async () => {
-  for (const question of ['how long is the warranty?', 'التوصيل بكام؟', 'can I return it', 'فيه تقسيط؟']) {
-    assert.deepEqual(await ask(question, [XM5]), { type: 'policy' }, question)
+test('questions about buying are answered from the policies', async () => {
+  for (const [question, topics] of [
+    ['how long is the warranty?', ['warranty']],
+    ['التوصيل بكام؟', ['delivery']],
+    ['can I return it', ['returns']],
+    ['فيه تقسيط؟', ['payment']],
+    ['can I pay cash on delivery?', ['payment']],
+    ['is there a warranty and free delivery?', ['delivery', 'warranty']],
+  ] as const) {
+    assert.deepEqual(await ask(question, [XM5]), { type: 'policy', topics }, question)
   }
 })
 
