@@ -4,6 +4,7 @@ import { Cart } from '@/pages/Cart'
 import { loadCart } from '@/pages/cartQuery'
 import { Category } from '@/pages/Category'
 import { loadCategory } from '@/pages/categoryQuery'
+import { Checkout } from '@/pages/Checkout'
 import { Compare } from '@/pages/Compare'
 import { loadCompare } from '@/pages/compareQuery'
 import { Help } from '@/pages/Help'
@@ -56,6 +57,13 @@ export const router = createBrowserRouter([
         path: 'cart',
         loader: loadCart,
         element: <Cart />,
+        errorElement: <LoadError />,
+        hydrateFallbackElement: <PageSkeleton />,
+      },
+      {
+        path: 'checkout',
+        loader: loadCart,
+        element: <Checkout />,
         errorElement: <LoadError />,
         hydrateFallbackElement: <PageSkeleton />,
       },

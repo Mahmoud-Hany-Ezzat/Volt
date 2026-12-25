@@ -10,11 +10,13 @@ Volt is an electronics store for Egypt that helps people buy the right device, n
 
 ## Planned features
 
-Built so far: the bilingual storefront shell, the ask box, category pages with filters and sorting, product pages, a compare page, a cart and wishlist saved in the browser, a search page that reads plain-language requests in Arabic and English, an advisor panel with mocked answers, and a help page with the store's delivery, payment, return and warranty terms. Checkout, accounts and the backend are not built yet.
+Built so far: the bilingual storefront shell, the ask box, category pages with filters and sorting, product pages, a compare page, a cart and wishlist saved in the browser, a search page that reads plain-language requests in Arabic and English, an advisor panel with mocked answers, a help page with the store's delivery, payment, return and warranty terms, and a trial checkout that sends no order. Accounts, real orders and the backend are not built yet.
 
 Search works from word lists for now, not AI. It picks out the product type, budget, use, brand and specs, shows them as chips you can remove, and lists the words it couldn't use. The backend will replace this matching (`src/data/search.ts`).
 
 The advisor uses the same word lists (`src/data/advisor.ts`). It answers from the catalogue about the product on screen or any product named, links each fact to the product page, answers questions about delivery, payment, returns and warranty with the help page's text, and says when the data has no answer. The panel is labelled as a demo without AI.
+
+The checkout (`src/pages/Checkout.tsx`) has a form, a review step and a final page. It takes no card details, and what the shopper types stays in memory until they leave or reload the page. The form's rules are in `src/data/checkout.ts`; the backend must check them again.
 
 - **Ask in plain words.** "A laptop for university and light editing, under 35,000 EGP" becomes real filters: category, budget, use.
 - **Answers with evidence.** Every recommendation links to the spec, review or store policy it came from.
@@ -62,7 +64,7 @@ Open http://localhost:5173. You'll be sent to `/ar` or `/en` based on your brows
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run the TypeScript compiler without building |
-| `npm test` | Check the catalogue data, the functions that read it, the search and the advisor's answers |
+| `npm test` | Check the catalogue data, the functions that read it, the search, the advisor's answers and the checkout rules |
 
 ## Project structure
 

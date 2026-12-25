@@ -186,6 +186,25 @@
   text-decoration: none;
 }
 
+.checkout {
+  display: grid;
+  place-content: center;
+  inline-size: 100%;
+  min-block-size: 3.25rem;
+  padding-inline: var(--s-4);
+  border: var(--frame) solid var(--enamel);
+  background: var(--volt-yellow);
+  color: var(--ink-on-yellow);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.checkout:hover {
+  background: var(--volt-amber);
+}
+
 @media (min-width: 48rem) {
   .line {
     grid-template: 'picture about controls' auto / 8rem minmax(0, 1fr) 25rem;
