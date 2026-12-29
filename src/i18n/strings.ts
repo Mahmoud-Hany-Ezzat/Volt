@@ -172,7 +172,8 @@ const ar = {
   'spec.upToWatts': 'لحد {n} وات',
   'port.audio': 'مدخل سماعة 3.5 مللي',
   'port.videoOut': 'بيطلّع صورة على شاشة',
-  'list.comma': '، ',
+  // Starts with a right-to-left mark, so English items and numbers stay in list order.
+  'list.comma': '\u200f، ',
   'unit.inches': '{n} بوصة',
   'unit.gb': '{n} جيجا',
   'unit.tb': '{n} تيرا',
