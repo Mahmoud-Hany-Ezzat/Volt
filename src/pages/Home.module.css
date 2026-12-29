@@ -6,6 +6,18 @@
   gap: var(--s-5);
 }
 
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  min-inline-size: 0;
+}
+
+/* Keeps the footer from jumping while the picks load. */
+.picksLoading {
+  min-block-size: 100vh;
+}
+
 .towerOnly {
   display: none;
 }

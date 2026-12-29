@@ -10,7 +10,7 @@ Volt is an electronics store for Egypt that helps people buy the right device, n
 
 ## Planned features
 
-Built so far: the bilingual storefront shell, the ask box, category pages with filters and sorting, product pages, review summaries prepared in advance from the sample reviews, a compare page, a cart and wishlist saved in the browser, a search page that reads plain-language requests in Arabic and English, an advisor panel with mocked answers, a help page with the store's delivery, payment, return and warranty terms, and a trial checkout that sends no order. Accounts, real orders and the backend are not built yet.
+Built so far: the bilingual storefront shell, the ask box, home page picks by use, category pages with filters and sorting, product pages, review summaries prepared in advance from the sample reviews, a compare page, a cart and wishlist saved in the browser, a search page that reads plain-language requests in Arabic and English, an advisor panel with mocked answers, a help page with the store's delivery, payment, return and warranty terms, and a trial checkout that sends no order. Accounts, real orders and the backend are not built yet.
 
 Search works from word lists for now, not AI. It picks out the product type, budget, use, brand and specs, shows them as chips you can remove, and lists the words it couldn't use. The backend will replace this matching (`src/data/search.ts`).
 
@@ -64,7 +64,7 @@ Open http://localhost:5173. You'll be sent to `/ar` or `/en` based on your brows
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run the TypeScript compiler without building |
-| `npm test` | Check the catalogue data, the functions that read it, the search, the advisor's answers and the checkout rules |
+| `npm test` | Check the catalogue data, the functions that read it, the search, the advisor's answers and the checkout rules and the home page picks |
 
 ## Project structure
 

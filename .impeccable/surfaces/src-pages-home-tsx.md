@@ -15,6 +15,8 @@ Proof: a live ask, answered with ranked picks, each with its reason and source c
 
 Constraints: Arabic and English, full RTL; EGP; mobile first on mid-range Android; WCAG 2.2 AA; no invented claims.
 
+Below the first viewport: four boards, one per common use (university, gaming, travel, football), each with three products and a link to the full search. The picks follow one rule in `getPicksForUse`: in stock, made mainly for the use, better rated, then cheaper, with different types where possible. The page says so. They load after the ask box and never delay it.
+
 ## Direction contract
 
 THESIS: Volt is the trusted downtown electronics shop. The sign says what you need; the shopkeeper tells you what to buy. Refuses the dark-neon tech hero and the white marketplace banner-and-card-grid.
