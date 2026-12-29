@@ -11,6 +11,6 @@ Scope: `/:lang/p/:slug`. Visitor mode: Operate. Inherits The Downtown Sign.
 
 Job: answer "is this the right one, and will it work with what I have?" before the shopper pays.
 
-Structure: one framed sign holds the picture board, name, red price plate, stock, description and the catch. Then the full specs beside what it connects to, demo reviews, and up to three in-stock products of the same type, closest in price first.
+Structure: one framed sign holds the picture board, name, red price plate, stock, description and the catch. Then the full specs beside what it connects to, demo reviews under a short yellow summary of what they liked and disliked, and up to three in-stock products of the same type, closest in price first.
 
 Constraints: unknown specs are left out and the page says so; spec sources are linked. Price, stock and reviews are labelled as demo. Delivery, payment, return and warranty terms live on the help page.

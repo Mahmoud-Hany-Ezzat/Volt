@@ -2,12 +2,14 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Answer, Fact } from '@/data/advisor'
 import { getRating } from '@/data/catalog'
+import { getReviewSummary } from '@/data/reviewSummaries'
 import type { Product } from '@/data/types'
 import { formatPrice, useLocale, useT } from '@/i18n/locale'
 import { topicSpecs } from '@/i18n/productSpecs'
 import { evidenceFor, missingText, needLabel, reasons } from '@/i18n/searchText'
 import type { StringKey } from '@/i18n/strings'
 import { compareSearch } from '@/pages/compareQuery'
+import { ReviewSummary } from './ReviewSummary'
 import { Stock } from './Stock'
 import styles from './AdvisorAnswer.module.css'
 
@@ -203,17 +205,12 @@ function FactText({ product, fact, onFollow }: { product: Product; fact: Fact; o
     }
     case 'reviews': {
       const rating = getRating(product)
+      const summary = getReviewSummary(product)
       if (!rating) return <p>{t('advisor.noSpec')}</p>
       return withSource(
         <>
           <p>{t('advisor.reviewsAre', { average: rating.average.toFixed(1), count: rating.count })}</p>
-          <ul className={styles.points}>
-            {product.reviews.map((review) => (
-              <li key={review.text} lang={review.lang} dir={review.lang === 'ar' ? 'rtl' : 'ltr'}>
-                {review.text} ({t('product.stars', { n: review.rating })})
-              </li>
-            ))}
-          </ul>
+          {summary && <ReviewSummary summary={summary} />}
         </>,
         'reviews',
       )

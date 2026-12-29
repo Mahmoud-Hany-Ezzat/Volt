@@ -1,0 +1,12 @@
+.summary {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.summary dt {
+  font-weight: 600;
+}
+
+.summary dd {
+  max-inline-size: 68ch;
+}

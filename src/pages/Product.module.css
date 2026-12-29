@@ -210,6 +210,24 @@
   margin-block-start: var(--s-3);
 }
 
+.summary {
+  display: grid;
+  gap: var(--s-3);
+  margin-block-start: var(--s-3);
+  padding: var(--s-4);
+  border: var(--frame) solid var(--enamel);
+  background: var(--volt-yellow);
+  color: var(--ink-on-yellow);
+}
+
+.summary h3 {
+  font-size: var(--sign-sm);
+}
+
+.summary .note {
+  color: var(--ink-on-yellow-muted);
+}
+
 .reviews li {
   display: grid;
   gap: var(--s-1) var(--s-5);
