@@ -87,6 +87,20 @@ export async function getAlternatives(product: Product, limit = 3): Promise<Prod
     .slice(0, limit)
 }
 
+/**
+ * A few in-stock products for a use. Products made mainly for it come first, then the better rated,
+ * then the cheaper. Each is a different type while there are enough types to go round.
+ */
+export async function getPicksForUse(useCase: UseCase, limit = 3): Promise<Product[]> {
+  const suited = (await listProducts({ filters: { useCases: [useCase], inStock: true } })).sort(
+    (a, b) =>
+      a.useCases.indexOf(useCase) - b.useCases.indexOf(useCase) || comparators.rating(a, b) || comparators['price-asc'](a, b),
+  )
+  const type = (product: Product) => getKind(product) ?? product.category
+  const isFirstOfType = (product: Product) => suited.find((other) => type(other) === type(product)) === product
+  return [...suited.filter(isFirstOfType), ...suited.filter((product) => !isFirstOfType(product))].slice(0, limit)
+}
+
 /** What the filter panel can offer for a category, or undefined when it has no products. */
 export async function getFilterOptions(category: CategorySlug): Promise<FilterOptions | undefined> {
   const products = await listProducts({ category })
