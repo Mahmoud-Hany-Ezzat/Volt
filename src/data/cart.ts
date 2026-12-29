@@ -3,6 +3,7 @@
  * It holds slugs and quantities only: names, prices and stock always come from the catalogue.
  */
 import { createSavedValue } from './savedValue.ts'
+import type { Product } from './types.ts'
 
 export interface CartLine {
   slug: string
@@ -29,6 +30,23 @@ export function withQuantity(lines: CartLine[], slug: string, quantity: number):
   if (quantity <= 0) return lines.filter((line) => line.slug !== slug)
   if (!lines.some((line) => line.slug === slug)) return [...lines, { slug, quantity }]
   return lines.map((line) => (line.slug === slug ? { slug, quantity } : line))
+}
+
+/** The cart's lines with their products, in cart order. */
+export function withProducts(lines: CartLine[], products: Product[]) {
+  return lines.flatMap(({ slug, quantity }) => {
+    const product = products.find((candidate) => candidate.slug === slug)
+    return product ? [{ product, quantity }] : []
+  })
+}
+
+/** What can be ordered now: sold-out products are left out of the order and its total. */
+export function orderable(lines: { product: Product; quantity: number }[]) {
+  const available = lines.filter(({ product }) => product.offer.stock > 0)
+  return {
+    lines: available,
+    total: available.reduce((sum, { product, quantity }) => sum + product.offer.priceEgp * quantity, 0),
+  }
 }
 
 const cart = createSavedValue('volt.cart', parseCart)

@@ -13,4 +13,4 @@ Job: check what is about to be bought, change quantities, and see the total.
 
 Structure: product lines stacked in one black frame, with the total on a red price plate beside them (below them on phones). Removing a line offers an undo.
 
-Constraints: the cart lives in this browser and stores ids and quantities only. Quantities stop at the stock we have; sold-out lines stay visible and are left out of the total. No checkout button until ordering exists. Say that delivery is not included.
+Constraints: the cart lives in this browser and stores ids and quantities only. Quantities stop at the stock we have; sold-out lines stay visible and are left out of the total. The checkout button says it is a trial until ordering exists. Say that delivery is not included.

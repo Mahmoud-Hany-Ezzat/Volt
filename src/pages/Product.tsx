@@ -4,10 +4,12 @@ import { useAdvisor } from '@/components/advisorContext'
 import { AddToCart } from '@/components/AddToCart'
 import { ProductBand } from '@/components/ProductBand'
 import { ProductPicture } from '@/components/ProductPicture'
+import { ReviewSummary } from '@/components/ReviewSummary'
 import { SaveButton } from '@/components/SaveButton'
 import { Stock } from '@/components/Stock'
 import { getRating } from '@/data/catalog'
 import { categories } from '@/data/categories'
+import { getReviewSummary } from '@/data/reviewSummaries'
 import type { Review } from '@/data/types'
 import { formatPrice, useLocale, useT, useTitle } from '@/i18n/locale'
 import { allSpecs, connections, type SpecRow } from '@/i18n/productSpecs'
@@ -25,6 +27,7 @@ export function Product() {
   const categoryPath = `/${locale}/c/${product.category}`
   const categoryLabel = categories.find(({ slug }) => slug === product.category)!.label
   const rating = getRating(product)
+  const summary = getReviewSummary(product)
   const { priceEgp, stock } = product.offer
   const soldOut = stock === 0
 
@@ -123,6 +126,13 @@ export function Product() {
         <section aria-labelledby="reviews" className={styles.section}>
           <h2 id="reviews">{t('product.reviews')}</h2>
           <p className={styles.note}>{t('product.reviewsDemo')}</p>
+          {summary && (
+            <div className={styles.summary}>
+              <h3>{t('product.summary')}</h3>
+              <ReviewSummary summary={summary} />
+              <p className={styles.note}>{t('product.summaryNote')}</p>
+            </div>
+          )}
           <ul className={styles.reviews}>
             {product.reviews.map((review) => (
               <li key={review.text}>

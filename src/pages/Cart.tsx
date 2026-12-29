@@ -4,7 +4,7 @@ import { Minus, Plus, Trash2 } from 'lucide-react'
 import { ProductPicture } from '@/components/ProductPicture'
 import { RemovedNotice } from '@/components/RemovedNotice'
 import { Stock } from '@/components/Stock'
-import { setQuantity, useCart } from '@/data/cart'
+import { orderable, setQuantity, useCart, withProducts } from '@/data/cart'
 import type { Product } from '@/data/types'
 import { formatPrice, useLocale, useT, useTitle } from '@/i18n/locale'
 import type { loadCart } from './cartQuery'
@@ -23,14 +23,8 @@ export function Cart() {
     products,
   )
 
-  const lines = cart.flatMap(({ slug, quantity }) => {
-    const product = products.find((candidate) => candidate.slug === slug)
-    return product ? [{ product, quantity }] : []
-  })
-  const total = lines.reduce(
-    (sum, { product, quantity }) => sum + (product.offer.stock > 0 ? product.offer.priceEgp * quantity : 0),
-    0,
-  )
+  const lines = withProducts(cart, products)
+  const { lines: available, total } = orderable(lines)
 
   return (
     <div className={styles.page}>
@@ -80,6 +74,11 @@ export function Cart() {
               {formatPrice(total, locale)}
             </p>
             <p>{t('cart.noDelivery')}</p>
+            {available.length > 0 && (
+              <Link to={`/${locale}/checkout`} className={styles.checkout}>
+                {t('cart.checkout')}
+              </Link>
+            )}
             <p>{t('cart.noCheckout')}</p>
           </section>
         </div>
